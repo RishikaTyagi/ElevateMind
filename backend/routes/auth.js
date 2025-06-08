@@ -7,19 +7,33 @@ const auth = require('../middleware/auth');
 // Register new user
 router.post('/register', async (req, res) => {
   try {
-    const { email, password, name } = req.body;
+    const { email, password, username, anonymousName } = req.body;
     
-    // Check if user already exists
-    const existingUser = await User.findOne({ email });
+    // Validate required fields
+    if (!email || !password || !username || !anonymousName) {
+      return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    // Check if username or email already exists
+    const existingUser = await User.findOne({ 
+      $or: [{ email }, { username }] 
+    });
+    
     if (existingUser) {
-      return res.status(400).json({ error: 'Email already registered' });
+      if (existingUser.email === email) {
+        return res.status(400).json({ error: 'Email already registered' });
+      }
+      if (existingUser.username === username) {
+        return res.status(400).json({ error: 'Username already taken' });
+      }
     }
 
     // Create new user
     const user = new User({
       email,
       password,
-      name
+      username,
+      anonymousName
     });
 
     await user.save();
@@ -33,7 +47,8 @@ router.post('/register', async (req, res) => {
       user: {
         id: user._id,
         email: user.email,
-        name: user.name
+        username: user.username,
+        anonymousName: user.anonymousName
       },
       token
     });
@@ -47,6 +62,11 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
     
+    // Validate required fields
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+
     // Find user
     const user = await User.findOne({ email });
     if (!user) {
@@ -68,7 +88,8 @@ router.post('/login', async (req, res) => {
       user: {
         id: user._id,
         email: user.email,
-        name: user.name
+        username: user.username,
+        anonymousName: user.anonymousName
       },
       token
     });
@@ -79,23 +100,47 @@ router.post('/login', async (req, res) => {
 
 // Get user profile
 router.get('/profile', auth, async (req, res) => {
-  res.json({
-    user: {
-      id: req.user._id,
-      email: req.user.email,
-      name: req.user.name,
-      userData: req.user.userData
-    }
-  });
+  try {
+    res.json({
+      user: {
+        id: req.user._id,
+        email: req.user.email,
+        username: req.user.username,
+        anonymousName: req.user.anonymousName,
+        userData: req.user.userData
+      }
+    });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
 });
 
 // Update user data
 router.patch('/userdata', auth, async (req, res) => {
   try {
     const updates = req.body;
-    req.user.userData = { ...req.user.userData, ...updates };
+    const allowedUpdates = ['username', 'anonymousName', 'userData'];
+    
+    // Filter out any fields that aren't allowed to be updated
+    const filteredUpdates = Object.keys(updates)
+      .filter(key => allowedUpdates.includes(key))
+      .reduce((obj, key) => {
+        obj[key] = updates[key];
+        return obj;
+      }, {});
+
+    Object.assign(req.user, filteredUpdates);
     await req.user.save();
-    res.json({ userData: req.user.userData });
+    
+    res.json({
+      user: {
+        id: req.user._id,
+        email: req.user.email,
+        username: req.user.username,
+        anonymousName: req.user.anonymousName,
+        userData: req.user.userData
+      }
+    });
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
