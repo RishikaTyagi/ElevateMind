@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home page </title>
+    <style>
+    body{
+        padding:0px;
+        margin:0px;
+        font-family: 'Times New Roman', Times, serif;
+        font-size:large;
+        font-family:cursive;
+        background: linear-gradient(to bottom right, #fff8f0a3 ,#c8e6c9ae ),url('../svgFile/backgroundhome.png');
+        background-repeat:no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+    header{
+        padding-left:28px;
+        padding-right:20px;
+        padding-bottom:0px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }.logo{
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+    }.logo p{
+        color:#37474f;
+        font-weight:900;
+        font-family:cursive;
+        padding-left:10px;
+    }.logo img{
+        padding:2px;
+        border-radius:20px;     
+    }.nav a{
+        background-color: #c8e6c9;  
+        padding: 4px;
+        color:#37474f;
+        text-decoration:none;
+        font-size: small;
+        border-radius:10px;
+        border:1px ridge transparent;
+    }.nav a:hover{
+        background-color:#a5d6a7;
+        color:#ffffff;
+    }.nav-icon{
+        display:none;
+    }.home-hero-section{
+        margin-left:20px;
+        margin-right:20px ;
+        border-radius: 30px;
+        border:1px solid #dce8dc;
+        padding:8px;
+        padding-left: 40px;
+        padding-right: 40px;
+        display:flex;
+        flex-wrap:column wrap;
+        justify-content:space-between;
+        align-items:flex-end;
+        background-color:#fffbf6;
+        box-shadow: 0px 2px 10px rgb(221, 220, 220);
+        height:auto;
+    }.home-hero-section img{
+        width:30%;
+    }.home-hero-quote{
+        display:flex;
+        flex-direction: column;
+        text-align: center;
+        color:#223322;
+        align-self:flex-start;
+        padding:10px 30px;
+        margin:20px;
+        display:flex;
+        justify-content:center;
+        align-items:flex-start;
+    }.home-hero-quote h5{
+        color:#5d6b60;
+
+    }.features{
+        display: flex;
+        flex-direction:column;
+        justify-content: center;
+        align-items: center;
+    }.features>div{
+        margin:25px;
+        width:65%;
+        height: auto;
+        display:flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        background-color: #8aaa8b32;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        padding:10px;
+        border-radius:45px;
+    }.tile-imageL{
+        width:300px;
+        height:300px;
+        border-radius:45px;
+        box-shadow: -5px 5px 10px rgb(133, 133, 133);
+    }.descriptionL{
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width:auto;
+        height:300px;
+    }.tile-bottom-imageL{
+        height:70px;
+        width:120px;
+        position: relative;
+        right:10px;
+    }
+    .descriptionL>p , .descriptionL>h3{
+        padding-left:20px;
+    }    
+    .tile-imageR{
+        width:300px;
+        height:300px;
+        border-radius:45px;
+        box-shadow: 5px 5px 10px rgb(133, 133, 133);
+    }.descriptionR{
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width:auto;
+        height:300px;
+    }.tile-bottom-imageR{
+        height:120px;
+        width:120px;
+        justify-self: last baseline;
+        align-self:last baseline;
+        position: relative;
+        left:10px;
+    }.descriptionR>p , .descriptionR>h3{
+        text-align:right;
+        padding-right:20px;
+    }.therapist-tile img:not(.tile-imageL){
+        margin:0px 0px 0px 10px;
+        transform:scaleX(-1);
+        border-radius:10px;
+    }footer{
+        font-size:small;
+        padding:0px;
+        padding-bottom:30px;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        background-color:#4a5d4a;
+    }.descriptionR p, .descriptionL p{
+        color:#555
+    } 
+    @media(min-width: 702px) and (max-width:1199px )
+    {header{
+        padding-left: 10px;
+        padding-right: 10px;
+    }.nav-icon{
+        display:none;
+    }.nav a{
+        background-color: #c8e6c9;  
+        padding: 4px;
+        color:#37474f;
+        text-decoration:none;
+        font-size:x-small;
+        border-radius:10px;
+        border:0px ridge transparent;
+    }.home-hero-section{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-end;
+        height:auto;
+        margin-left:20px;
+        margin-right:20px ;
+        padding:10px;
+        border-radius: 30px;
+        border:1px solid #dce8dc;
+        background-color:#fffbf6;
+        box-shadow: 0px 2px 10px rgb(221, 220, 220);
+    }#robot-sitting{
+        order:2
+    }#meditating-girl{order:1
+    }.home-hero-section img{
+        width:25%;
+    }.home-hero-quote{
+        font-size:medium;
+        margin:10px;
+        padding:0px;
+        order:3;
+    }.features>div{
+        margin:25px;
+        width:90%;
+        height:250px;
+    }.tile-imageL{
+        width:250px;
+        height:250px;
+    }.descriptionL{
+        height:250px;
+    }.tile-bottom-imageL{
+        height:90px;
+        width:90px;
+    }.tile-imageR{
+        width:250px;
+        height:250px;
+    }.descriptionR{
+        height:250px;
+    }.tile-bottom-imageR{
+        height:90px;
+        width:90px;
+    }}
+    @media(max-width: 701px)
+    {header{
+        background-color:#FFF0D6;
+    }.logo{
+        flex-direction:column;
+        justify-content:center;
+        align-items: center;
+        width:18%;
+        font-size:xx-small;
+        line-height:0px;
+    }header{
+        padding-left: 10px;
+        padding-right: 10px;
+        border-bottom:2px inset  #ebc98d5a;
+    }.nav-link{
+        display:none;
+    }.nav-icon{
+        display:inline-block;
+    }.nav-icon img{
+        width:17px;
+    }.home-hero-section{
+        margin:0px;
+        padding:10px;
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-end;
+        border:none;
+        border-radius:0px;
+        background-color:#fffbf6;
+        box-shadow: 0px 5px 10px rgb(221, 219, 219);
+        height:auto;    
+    } #robot-sitting{
+        order:2
+    }#meditating-girl{order:1}
+    .home-hero-section img{
+        width:25%;
+    }
+    .home-hero-quote{
+        font-size:x-small;
+        margin:0px;
+        padding:0px;
+        order:3;
+    }.home-hero-quote>h5{
+        font-size:small;
+    }.features>div{
+        height:110px;
+        width:80%;
+        margin:0px 10px 0px 10px;
+        padding:8px;
+        border-radius:15px;
+        background-color:#FFF0D6;
+        display:flex;
+        justify-content: flex-start;
+        align-items:center;
+        box-shadow: -5px 5px 10px rgb(133, 133, 133);
+    }.tile-imageL{
+        width:110px;
+        height:110px;
+        border-radius:15px;
+        box-shadow: -5px 5px 10px rgb(133, 133, 133);
+    }.descriptionL{
+        display: flex;
+        flex-direction: column;
+        justify-content:center;
+        font-size:x-small;
+        width:auto;
+        height:110px;
+    }.tile-bottom-imageL{
+        display:none;
+        /* height:40px;
+        width:40px; */
+    }.descriptionL>p , .descriptionL>h3{
+        padding:0px 0px 0px 10px;
+        margin:2px;
+    }.descriptionL>p{
+        font-size:small;
+
+    }.tile-imageR{
+        width:110px;
+        height:110px;
+        border-radius:15px;
+        box-shadow: 5px 5px 10px rgb(133, 133, 133);
+    }.descriptionR{
+        display: flex;
+        flex-direction: column;
+        justify-content:center;
+        font-size:x-small;
+        width:auto;
+        height:110px;
+    }.tile-bottom-imageR{
+        display: none;
+        /* height:40px;
+        width:40px;
+        margin:5px 0px 0px 0px ; */
+    }.descriptionR>p , .descriptionR>h3{
+        text-align:right;
+        padding:0px 10px 0px 0px;
+        margin:2px;
+    }.descriptionR>p{
+        font-size:small;
+    }footer a{
+        color:#c3c9c3
+    }
+    .footer-column ul{
+        list-style:none;
+    }
+    .social-contact{
+        display: flex;
+        justify-content: space-around;
+    }.social-contact a{
+        display: none;
+
+    }.footer-container div:first-child{
+        background-color: #a5d6a7;
+        display: none;
+    }
+    footer{
+        flex-direction: column;
+        padding:10px;
+        justify-content:flex-start;
+        align-items:flex-start;
+    }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="../final pages/index.html"><img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+            <p>ElevateMind</p></a>
+            </div>
+             <nav class="nav">
+                
+                 <!-- dashboard -->
+                 <a href="../final pages/dashboard.html" class="nav-link">DASHBOARD</a>
+                 <a href="../final pages/dashboard.html" class="nav-icon">
+                    <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
+                 <!-- todo -->
+                 <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
+                 <a href="../final pages/to-do.html" class="nav-icon">
+                    <img src="../svgFile/todoicon.svg" alt="TODO-ICON" title=" TO-DO "></a>
+                 <!-- mood tracker -->
+                 <a href="../final pages/moodtrack.html" class="nav-link">MOOD_TRACK</a>
+                 <a href="../final pages/moodtrack.html" class="nav-icon">
+                    <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MOOD-TRACK"></a>
+                 <!-- resources -->
+                 <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
+                 <a href="../final pages/resources.html" class="nav-icon">
+                    <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+                 <!-- personal space icon -->
+                 <a href="../final pages/diary.html" class="nav-link">DIARY</a>
+                 <a href="../final pages/diary.html" class="nav-icon">
+                    <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
+                 
+                 <!-- login  -->
+                 <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
+                 <a href="../final pages/login.html" class="nav-icon">
+                    <img src="../svgFile/loginicon.svg" alt="LOGIN-ICON" title="LOGIN-PAGE"></a>
+             </nav>
+    </header>
+    <main >
+    <section class="home-hero-section">
+        <img id="robot-sitting" src="../svgFile/webimgrobot.png" alt="relaed ai">
+        <div  class="home-hero-quote">
+            <h2>"Elevate your mind, embrace your journey."</h2>
+            <h5>"Discover guided support, mood tracking, and mindfulness tools for you"</h5>
+        </div>
+        <img id="meditating-girl" src="../svgFile/meditainggirl .png" alt="meditating person"/>
+    </section><br>
+    <section class="features">
+        <div id="todo-tile-box">
+            <img class="tile-imageL" src="../svgFile/todopageimage.png" alt="moodAnalysisGraphImage"/>
+            <div class="descriptionL">
+                    <h3>CALENDER & TO-DO</h3>
+                    <p>to keep in check with your events and important tasks . to-do list to plan and manage your day accordingly</p>
+                <!-- </div> -->
+                <img class="tile-bottom-imageL" src="../svgFile/calenderBoy.png" alt="calender-boy"/>
+            </div></div><br>
+        <div id="mood-tile-container">
+            <div class="descriptionR">
+                    <h3> MOOD TRACKER</h3>
+                    <p>to track your mood pattern , how is it changing in a week or in a month and how will it effect your health and life </p>
+                    <img class="tile-bottom-imageR" src="../svgFile/moodGirlSitting.png" alt="calender-boy"/>
+            </div>
+            <img class="tile-imageR" src="../svgFile/mooddiary.png" alt="moodAnalysisGraphImage"/>
+        </div><br>
+        <div id="personal-space-tile">
+            <img class="tile-imageL" src="../svgFile/sittingundertree.png" alt="moodAnalysisGraphImage"/>
+            <div class="descriptionL">
+                    <h3>PERSONAL SPACE</h3>
+                    <p>personal space to put your heart out to relax your mind and feel light </p>
+                <!-- </div> -->
+                <img class="tile-bottom-imageL" src="../svgFile/boytrackingtask.png" alt="calender-boy"/>
+            </div></div><br>
+        <div id="resource-tile">
+            <div class="descriptionR">
+                    <h3>SELF-HELP RESOURSE</h3>
+                    <p>personalize resource to know more about yourself and the the things around , to help yourself and your loved-ones </p>
+                <!-- </div> -->
+                <img class="tile-bottom-imageR" src="../svgFile/writtingGirl.png" alt="calender-boy"/>
+            </div>
+            <img class="tile-imageR" src="../svgFile/resourcebook1.png" alt="moodAnalysisGraphImage"/>
+        </div><br>
+        <div class="therapist-tile">
+            <img class="tile-imageL" src="../svgFile/therapy.jpg" alt="therapy session"/>
+            <div class="descriptionL">
+                    <h3>CONTACT FOR COUNCILING</h3>
+                    <p>for reaching out to get help through counciing . &nbsp;</p>
+                <!-- </div> -->
+                <img class="tile-bottom-imageL" src="../svgFile/therapist.png" alt="therapy session"/>
+            </div></div><br>
+    </section><br>
+    </main>
+<footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>About</h3>
+          <p>
+            MentalHealthConnect is your calming space for wellness, journaling,
+            and support.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <p>Email: support@mentalhealthconnect.com</p>
+          <div class="social-contact">
+          <p><img src="../svgFile/x.svg" alt="logo"/><a>&nbsp;twitter</a></p>
+          <p>
+            <img src="../svgFile/instagram.svg" alt="logo"/><a
+              href="https://www.instagram.com/"
+              >&nbsp;@mentalhealth instagram</a>
+          </p>
+          <p><img src="../svgFile/facebook.svg" alt="logo"/><a>&nbsp;facebook</a></p>
+          <p><img src="../svgFile/youtube.svg" alt="logo"/><a>&nbsp;youtube</a></p>
+          </div>
+          <p>Need help? <a href="#">&nbsp;&nbsp;Contact Us</a></p>
+        </div>
+      </div>
+
+      <div class="footer-motivation">
+        <span id="quote">“Healing isn’t linear, and that’s okay.”</span>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Feedback</a>
+        <span
+          >© 2025 MentalHealthConnect | Your wellness companion | All rights
+          reserved.</span
+        >
+      </div>
+    </footer>
+    <!-- <footer>
+        <h2>Contact</h2>
+        <p>You can reach out to me for any question and opportunities </p>
+        <div class="btns">
+            <button class="btns">linkdin</button>
+            <button class="btns">github</button>
+            <button class="btns" onclick="window.location.href='mailto:rishi123@gmail.com';">email</button>
+        </div>
+    </footer> -->
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mental Health Resources</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding:0px;
+     }header{
+        background:#c3fff9 ;
+        padding-left:28px;
+        padding-right:20px;
+        padding-bottom:0px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }.logo{
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+    }.logo p{
+        color:#37474f;
+        font-weight:900;
+        font-family:cursive;
+        padding-left:10px;
+    }.logo img{
+        padding:2px;
+        border-radius:20px;            
+    }.nav a{
+        background-color: #a7e7f0;  
+        border:1px solid #8faec1;
+        padding: 4px;
+        color:#37474f;
+        text-decoration:none;
+        font-size: small;
+        border-radius:10px;
+    }.nav a:hover{
+        background-color:#71a7ae;
+        color:#ffffff;
+    }.nav-icon{
+        display:none;
+    }main{
+      background: linear-gradient(to bottom right, #fcfeffc2 ,#e2fbfca6 ),url('../svgFile/resourcebg.png');         background-repeat:no-repeat;
+        background-position: center;
+        background-size: cover;
+     }h1{
+      text-align: center;
+      padding: 10px;
+      margin: 0%;
+     }.container {
+      padding:10px;
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+      display:flex;
+      flex-flow: row wrap;
+      justify-content: space-around;
+      align-items: center;}
+    .section {
+      background: rgb(255, 255, 255);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      width:40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+    }.section h2 {
+      margin-top: 0;
+    }.section p{
+      height:100px;
+    }.section button {
+      background: #3b81a7;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }.detail-page {
+      display: none;
+      background: rgb(246, 214, 214);
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }.detail-page img {
+      width: 100%;
+      border-radius: 12px;
+      max-height: 300px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }.back-btn {
+      background: #ccc;
+      color: black;
+      padding: 0.5rem 1rem;
+      border: none;
+      margin-top: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }@media(max-width: 699px)
+{.logo{
+        flex-direction:column;
+        justify-content:center;
+        align-items: center;
+        width:18%;
+        font-size:xx-small;
+        line-height:0px;
+    }header{
+        padding-left: 10px;
+        padding-right: 10px;
+        border-bottom:2px inset  #ebc98d5a;
+    }.nav-link{
+        display:none;
+    }.nav-icon{
+        display:inline-block;
+    }.nav-icon img{
+        width:17px;
+    }
+    .section {
+      background: rgb(255, 255, 255);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      padding: 10px;
+      margin-bottom: 1.5rem;
+      width:40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+    }.container {
+      padding:10px;
+      /* padding: 2rem; */
+      /* max-width: 1000px; */
+      margin: auto;
+      display:flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      
+    }
+  }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+      <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+          <p>ElevateMind</p>
+      </div>
+       <nav class="nav">
+          <!-- home -->
+           <a href="../final pages/index.html" class="nav-link">HOME</a>
+           <a href="../final pages/index.html" class="nav-icon">
+              <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
+           <!-- dashboard -->
+           <a href="../final pages/dashboard.html" class="nav-link">DASHBOARD</a>
+           <a href="../final pages/dashboard.html" class="nav-icon">
+              <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
+           <!-- todo -->
+           <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
+           <a href="../final pages/to-do.html" class="nav-icon">
+              <img src="../svgFile/todoicon.svg" alt="TODO-ICON" title=" TO-DO "></a>
+           <!-- mood tracker -->
+           <a href="../final pages/moodtrack.html" class="nav-link">MOODT</a>
+           <a href="../final pages/moodtrack.html" class="nav-icon">
+              <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MO0D-TRACK"></a>
+           <!-- resources -->
+           <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
+           <a href="../final pages/resources.html" class="nav-icon">
+              <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+           <!-- personal space icon -->
+           <a href="../final pages/diary.html" class="nav-link">Diary</a>
+           <a href="../final pages/diary.html" class="nav-icon">
+              <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="RESOURCE-PAGE"></a>
+           <!-- therapy chat -->
+           <a href="../final pages/chatbuddy" class="nav-link">CHATBUDDY</a>
+           <a href="../final pages/chatbuddy" class="nav-icon">
+              <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
+           <!-- login  -->
+           <a href="../final pages" class="nav-link">LOG-IN</a>
+           <a href="../final pages" class="nav-icon">
+              <img src="../svgFile/loginicon.svg" alt="LOGIN-ICON" title="LOGIN-PAGE"></a>
+       </nav>
+</header>
+<main>
+<h1>Mental Health Resources</h1>
+  <div class="container" id="main-content">
+    <div class="section">
+      <h2>1. Self-Help Techniques</h2>
+      <p>Discover what self-help really means and how simple habits can support mental wellness. Learn the truth behind common mental health myths and replace stigma with facts , clarity , and confidence.</p>
+      <button onclick="showDetail(0)">Learn More</button>
+    </div>
+    <div class="section">
+      <h2>2.Healthy Mind Habits</h2>
+      <p>Discover easy, everyday habits that support your mental health.From morning routines to calming techniques, learn how small changes can bring big peace to your mind and mood.
+      </p>
+      <button onclick="showDetail(1)">Learn More</button>
+    </div>
+    <div class="section">
+      <h2>3.Mental Health Guide</h2>
+      <p>Want to understand anxiety, depression, stress, or trauma better? Explore clear, simple explanations of key mental health topics to help you or support someone you care about.</p>
+      <button onclick="showDetail(2)">Learn More</button>
+    </div>
+    <div class="section">
+      <h2>4. When to Reach Out</h2>
+      <p>Not sure if what you're feeling is something to worry about? Learn how to recognize emotional and behavioral signs that it's time to reach out for help-because you deserve support.</p>
+      <button onclick="showDetail(3)">Learn More</button>
+    </div>
+    <div class="section">
+      <h2>5.Healing Resources</h2>
+      <p>Looking for trusted self-help resources?
+        Find a collection of insightful books and articles to guide you-and your loved ones-on the path to healing and self-care.</p>
+      <button onclick="showDetail(4)">Learn More</button>
+    </div>
+  </div>
+  <div class="container detail-page" id="detail-page">
+    <img id="detail-img" src="" alt="Header Image" />
+    <h2 id="detail-title"></h2>
+    <p id="detail-content"></p>
+    <button class="back-btn" onclick="goBack()">← Back to Resources</button>
+  </div>
+  </main>
+  <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>About</h3>
+          <p>
+            MentalHealthConnect is your calming space for wellness, journaling,
+            and support.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <p>Email: support@mentalhealthconnect.com</p>
+          <div class="social-contact">
+          <p><img src="../svgFile/x.svg" alt="logo"/><a>&nbsp;twitter</a></p>
+          <p>
+            <img src="../svgFile/instagram.svg" alt="logo"/><a
+              href="https://www.instagram.com/"
+              >&nbsp;@mentalhealth instagram</a>
+          </p>
+          <p><img src="../svgFile/facebook.svg" alt="logo"/><a>&nbsp;facebook</a></p>
+          <p><img src="../svgFile/youtube.svg" alt="logo"/><a>&nbsp;youtube</a></p>
+          </div>
+          <p>Need help? <a href="#">&nbsp;&nbsp;Contact Us</a></p>
+        </div>
+      </div>
+
+      <div class="footer-motivation">
+        <span id="quote">“Healing isn’t linear, and that’s okay.”</span>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Feedback</a>
+        <span
+          >© 2025 MentalHealthConnect | Your wellness companion | All rights
+          reserved.</span
+        >
+      </div>
+    </footer>
+  <script>
+    const details = [
+      {
+        title: "Self-Help Techniques",
+        img: "https://source.unsplash.com/featured/?meditation,peace",
+        content: "Self-help in mental health refers to the strategies and actions individuals take on their own to improve their emotional well-being, manage stress, and build resilience. It's not a replacement for professional help, but it’s a powerful companion to therapy and support systems. ------- Self-help techniques include journaling, meditation, breathing exercises, gratitude practice, setting boundaries, and staying socially connected. These practices can help manage emotions, reduce stress, and improve overall well-being."
+      },
+      {
+        title: "Tips on Mental Health",
+        img: "https://source.unsplash.com/featured/?mentalhealth,tips",
+        content: "Prioritize sleep, maintain a balanced diet, exercise regularly, stay connected with loved ones, and practice mindfulness. These daily habits help create a stable foundation for positive mental health."
+      },
+      {
+        title: "Understanding Stress",
+        img: "https://source.unsplash.com/featured/?stress,brain",
+        content: "Stress is the body’s reaction to challenges or demands. It can be short-term or chronic, and unmanaged stress can lead to anxiety, burnout, or physical illness. Understanding triggers helps manage it better."
+      },
+      {
+        title: "When to Seek Help",
+        img: "https://source.unsplash.com/featured/?therapy,mentalhealth",
+        content: "Seek help if you feel overwhelmed, persistently sad, anxious, or have trouble functioning in daily life. Therapy, counseling, or talking to a mental health professional can provide necessary support and treatment."
+      },
+      {
+        title: "Additional Support",
+        img: "https://source.unsplash.com/featured/?support,help",
+        content: "Reach out to mental health hotlines, community centers, online therapy platforms, or peer support groups. You're not alone—resources are available to support you in times of need."
+      }
+    ];
+    function showDetail(index) {
+      const data = details[index];
+      document.getElementById("main-content").style.display = "none";
+      document.getElementById("detail-img").src = data.img;
+      document.getElementById("detail-title").textContent = data.title;
+      document.getElementById("detail-content").textContent = data.content;
+      document.getElementById("detail-page").style.display = "block";
+    }
+    function goBack() {
+      document.getElementById("main-content").style.display = "block";
+      document.getElementById("detail-page").style.display = "none";
+    }
+  </script>
+</body>
+</html>

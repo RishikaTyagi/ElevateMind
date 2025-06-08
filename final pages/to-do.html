@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    *{
+        padding:0px;
+        margin: 0px;
+    }img{
+        width:30px;
+        object-fit:cover;
+        padding:0px;
+        margin:0px;
+    }body{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }main{
+        padding:0px;
+        margin:0px;
+        font-family: 'Times New Roman', Times, serif;
+        font-size:large;
+        font-family:cursive;
+        background: linear-gradient(to bottom right, #c7c5fe78,#fbfdfbae ),url('../svgFile/todobg.png');
+        background-repeat:no-repeat;
+        background-position: center;
+        background-size: cover;
+    }header{
+        background-color: #b4b4b4;
+        padding:10px 20px 10px 20px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }.logo{
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+    }.logo p{
+        color:#37474f;
+        font-weight:900;
+        font-family:cursive;
+        padding-left:10px;
+    }.logo img{
+        padding:2px;
+        border-radius:20px;     
+    }.nav a{
+        background-color: #ccedf4;  
+        padding: 4px;
+        color:#37474f;
+        text-decoration:none;
+        font-size: small;
+        border-radius:10px;
+        border:1px ridge transparent;
+    }.nav a:hover{
+        background-color:#9fb8be;
+        color:#ffffff;
+    }.nav-icon{
+        display:none;
+    }.todo-container{
+        justify-self: center;
+        margin:20px;   
+        padding:20px;
+        border-radius:30px;
+        border: 1px ridge black;
+        display: flex;
+        flex-direction:column;
+        justify-content: space-around;
+        align-items:center;
+        background-color: #37474f80;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        align-self: center;
+        width:60%;
+        text-align: center;
+    }.task-form{
+        width:auto;
+        display:flex;
+        justify-content:space-between;
+        align-items: center;
+    }input{
+        width:35em;
+        height:3em;
+        margin:10px;
+        border-radius:20px;
+        padding:10px;
+    }.task-form button{
+        width:50px;
+        height:50px;
+        border-radius:50px;
+    }#task-list{
+        width:30em;
+        list-style-type:none;
+        padding: 0%;
+        margin: 0%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+    }li{
+        width:25em;
+        display:flex;
+        justify-content:space-between;
+        background-color: antiquewhite;
+        padding:10px;
+        margin:5px;
+        border-radius:15px;
+    }.calendarBox{
+        margin:20px;
+        justify-self: center;
+        background-color:#b9b8b871;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius:30px;
+        height:auto;
+        width:80%;
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+    }.calendar-header {
+        width:20em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+    }.calendar-header button {
+        background-color: #ffffff6f;
+        border: none;
+        padding:5px;
+        padding-bottom:1px;
+        border-radius:30px;
+        cursor: pointer;
+    }#month-year {
+        font-size: 1.2em;
+        font-weight: bold;
+    }.calendar-weekdays, .calendar-dates {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+    }.calendar-weekdays div, .calendar-dates div {
+        text-align: center;
+        padding: 10px;
+    }.calendar-weekdays {
+        background-color: #eaeef3;
+    }.calendar-weekdays div {
+        font-weight: bold;
+    }.calendar-dates div {
+        border-bottom: 1px solid #eaeef3;
+        cursor: pointer;
+    }.calendar-dates div:hover {
+        background-color:#505d6c6f;
+    }.current-date {
+        background-color:#f1f1f1;
+        border-radius: 10%;
+    }.footer {
+        background-color: #f9f9f9;
+        color: #333;
+        padding: 2rem 1rem;
+        font-family: 'Segoe UI', sans-serif;
+        border-top: 1px solid #ddd;
+    }.footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 2rem;
+    }.footer-section {
+        display:flex;
+        flex-direction: column;
+    }.footer-section h4 {
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }.footer-section p{
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }.footer-section a {
+        color: #333;
+        text-decoration: none;
+    }.footer-section a:hover {
+        text-decoration: underline;
+    }.footer-divider {
+        margin: 2rem 0 1rem;
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+    }.footer-copy {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #777;
+    }
+    @media(min-width: 702px) and (max-width:1199px )
+    {header{
+        padding-left: 10px;
+        padding-right: 10px;
+    }.nav-icon{
+        display:none;
+    }.nav a{
+        padding: 7.5px;
+        font-size:x-small;
+    }.todo-container{
+        width:80%;
+    }
+}
+    @media(max-width: 701px)
+    {.logo{
+        flex-direction:column;
+        justify-content:center;
+        align-items: center;
+        width:18%;
+        font-size:xx-small;
+        line-height:0px;
+    }header{
+        padding-left: 10px;
+        padding-right: 10px;
+        border-bottom:2px inset  #ebc98d5a;
+    }.nav-link{
+        display:none;
+    }.nav-icon{
+        display:inline-block;
+    }.nav-icon img{
+        width:17px;
+    }.todo-container{
+        justify-self: center;
+        margin:20px;   
+        padding:20px;
+    }.task-form{
+        width:90%;
+        display:flex;
+        justify-content:space-between;
+        align-items: center;
+    }input{
+        width:auto;
+        height:1em; 
+        margin:10px;
+        border-radius:20px;
+        padding:10px;
+    }.task-form button{
+        height:auto;
+        padding:4px;
+        padding-bottom:0px;
+        border-radius:50px;
+    }#task-list{
+        width:auto;
+    }li{
+        width:180%;
+    }.calendarBox{
+        width:90%;
+    }.calendar-header {
+        width:14em;
+        padding: 10px;
+    }.calendar-weekdays div, .calendar-dates div {
+        padding: 3px;
+    }.footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }.footer-section {
+    margin-bottom: 1.5rem;
+  }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+                <p>ElevateMind</p>
+            </div>
+             <nav class="nav">
+                <!-- home -->
+                 <a href="../final pages/index.html" class="nav-link">HOME</a>
+                 <a href="../final pages/index.html" class="nav-icon">
+                    <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
+                 <!-- dashboard -->
+                 <a href="../final pages/dashboardtest.html" class="nav-link">DASHBOARD</a>
+                 <a href="../final pages/dashboardtest.html" class="nav-icon">
+                    <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
+                 <!-- todo -->
+                 <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
+                 <a href="../final pages/to-do.html" class="nav-icon">
+                    <img src="../svgFile/todoicon.svg" alt="TODO-ICON" title=" TO-DO "></a>
+                 <!-- mood tracker -->
+                 <a href="../final pages/moodtrack.html" class="nav-link">MOOD_TRACK</a>
+                 <a href="../final pages/moodtrack.html" class="nav-icon">
+                    <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MOOD-TRACK"></a>
+                 <!-- resources -->
+                 <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
+                 <a href="../final pages/resources.html" class="nav-icon">
+                    <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+                 <!-- personal space icon -->
+                 <a href="../final pages/diary.html" class="nav-link">DIARY</a>
+                 <a href="../final pages/diary.html" class="nav-icon">
+                    <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
+                 <!-- therapy chat -->
+                 <a href="../final pages/chatbot.html" class="nav-link">AI_THERAPY</a>
+                 <a href="../final pages/chatbot.html" class="nav-icon">
+                    <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
+                 <!-- login  -->
+                 <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
+                 <a href="../final pages/login.html" class="nav-icon">
+                    <img src="../svgFile/loginicon.svg" alt="LOGIN-ICON" title="LOGIN-PAGE"></a>
+             </nav>
+    </header>
+    <main>
+        <div class="todo-container">
+        <div>
+            <h2>TO-DO LIST</h2>
+            <form class="task-form" id="task-form">
+                <input type="text" placeholder="enter your text" id="to-do-input">
+                <button type="submit"  id="add-button">
+                    <img src="../svgfile/add-button.svg" alt="addbutton">
+                </button>
+            </form>
+        </div><br>
+        <div id="list-box">
+            <ul id="task-list">
+                <!-- <li class="list-items"></li> -->
+            </ul></div><br>
+    </div><br>
+
+        <div class="calendarBox">
+            <div class="calendar-header">
+              <button id="prev-month" type="button"><img src="../svgFile/previousIcon.svg" alt="Previous" ></button>
+              <div id="month-year"></div>
+              <button id="next-month" type="button"><img src="../svgFile/nexticon.svg" alt="Next"></button>
+            </div>
+            <div class="calendar-body">
+              <div class="calendar-weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+              </div>
+              <div class="calendar-dates">
+                <!-- Dates will be populated here -->
+              </div>
+            </div>
+          </div>
+    </main>
+    <footer class="footer">
+          <div class="footer-content">
+            <div class="footer-section">
+              <h4>ElevateMind</h4>
+              <p>Your mental well-being companion</p>
+            </div>
+            <div class="footer-section">
+              <h4>Explore</h4>
+                <a href="/feedback">Feedback</a>
+                <a href="/contact">Contact Us</a>
+                <a href="/support">Support</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+            </div>
+            <div class="footer-section">
+              <h4>Contact</h4>
+              <p>Email: support@elevatemind.com</p>
+              <p>Phone: +91-12345-67890</p>
+            </div>
+          </div>
+          <hr class="footer-divider" />
+          <p class="footer-copy">&copy; 2025 ElevateMind. All rights reserved.</p>
+      </footer>
+    <script src="todoscript.js"></script>
+    <script src="calenderscript.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deep Breathing Guide</title>
+  <style>
+    :root {
+      --bg: #e0f7fa;
+      --text: #222;
+      --accent: #009688;
+      --bubble: rgba(0, 150, 136, 0.1);
+    }
+
+    body.dark {
+      --bg: #121212;
+      --text: #f4f4f4;
+      --accent: #80cbc4;
+      --bubble: rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .navbar {
+      background: var(--accent);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .navbar button, .navbar select {
+      margin: 0 5px;
+      background: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #bubbleCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+
+    .center {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .circle {
+      width: 150px;
+      height: 150px;
+      margin: 40px auto;
+      border-radius: 50%;
+      background-color: var(--accent);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    .paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes breathe {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    .bottom-controls button {
+      margin: 10px 8px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    select, .bottom-controls button {
+      font-size: 1em;
+    }
+
+    .quote, .instruction, .timer {
+      margin-top: 20px;
+      font-size: 1.1em;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bubbleCanvas"></canvas>
+
+<div class="navbar">
+  <div>
+    <button onclick="location.href='../index.html'">🏠 Dashboard</button>
+    <select onchange="navigateGame(this.value)">
+      <option value="">Switch Game</option>
+      <option value="breathing.html">Deep Breathing</option>
+      <option value="coloring.html">Mandala Coloring</option>
+      <option value="zengarden.html">Zen Garden</option>
+      <option value="affirmation.html">Affirmation Cards</option>
+      <option value="memory.html">Memory Match</option>
+      <option value="rainsounds.html">Rain Simulator</option>
+    </select>
+  </div>
+  <div>
+    <button onclick="toggleTheme()">🌓 Theme</button>
+    <button onclick="restartGame()">🔁 Restart</button>
+    <button onclick="window.location.href='../index.html'">❌ Close</button>
+  </div>
+</div>
+
+<div class="center">
+  <h2>🧘‍♀️ Deep Breathing Guide</h2>
+
+  <div>
+    <select id="exerciseSelect" onchange="selectExercise()">
+      <option value="">Choose Breathing Exercise</option>
+      <option value="box">Box Breathing</option>
+      <option value="4-7-8">4-7-8 Breathing</option>
+      <option value="relax">Relaxing Breath</option>
+      <option value="focus">Focus Breath</option>
+      <option value="energy">Energizing Breath</option>
+    </select>
+    <button onclick="showInstructions()">ℹ How to Play</button>
+  </div>
+
+  <div id="instructions" class="instruction hidden"></div>
+
+  <div class="circle" id="breathingCircle"></div>
+
+  <div class="quote" id="message">🌿 Choose a breathing exercise to begin. 🌿</div>
+  <div class="timer" id="timer">⏱ Duration: 0s</div>
+
+  <div class="bottom-controls">
+    <button onclick="pauseBreathing()" id="pauseBtn">⏸ Pause</button>
+    <button onclick="resumeBreathing()" class="hidden" id="resumeBtn">▶ Resume</button>
+    <button onclick="toggleSound()">🔈 Mute / Unmute</button>
+  </div>
+</div>
+
+<audio id="calmAudio" loop autoplay>
+  <source src="https://cdn.pixabay.com/download/audio/2021/11/16/audio_1e5b0ef3df.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById('calmAudio');
+  let isMuted = false;
+  let timerInterval;
+  let seconds = 0;
+  const timerEl = document.getElementById('timer');
+
+  const messages = {
+    box: "🟦 Inhale 4s • Hold 4s • Exhale 4s • Hold 4s",
+    "4-7-8": "🌀 Inhale 4s • Hold 7s • Exhale 8s",
+    relax: "🌸 Inhale deeply and exhale slowly to relax.",
+    focus: "🎯 Focus your mind as you breathe slowly.",
+    energy: "⚡ Breathe quickly to energize your body."
+  };
+
+  const howToPlay = {
+    box: "Inhale for 4s, hold for 4s, exhale 4s, hold 4s. Repeat.",
+    "4-7-8": "Inhale for 4s, hold for 7s, exhale slowly for 8s.",
+    relax: "Use deep breaths to activate your calm response.",
+    focus: "Breathe slowly with attention to each breath.",
+    energy: "Take fast and strong breaths to boost energy."
+  };
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+  }
+
+  function navigateGame(file) {
+    if (file) window.location.href = file;
+  }
+
+  function restartGame() {
+    document.getElementById('exerciseSelect').value = '';
+    document.getElementById('message').textContent = "🌿 Choose a breathing exercise to begin. 🌿";
+    document.getElementById('instructions').classList.add('hidden');
+    document.getElementById('timer').textContent = "⏱ Duration: 0s";
+    clearInterval(timerInterval);
+    seconds = 0;
+    pauseBreathing();
+  }
+
+  function pauseBreathing() {
+    document.getElementById('breathingCircle').classList.add('paused');
+    clearInterval(timerInterval);
+    document.getElementById('pauseBtn').classList.add('hidden');
+    document.getElementById('resumeBtn').classList.remove('hidden');
+  }
+
+  function resumeBreathing() {
+    document.getElementById('breathingCircle').classList.remove('paused');
+    document.getElementById('pauseBtn').classList.remove('hidden');
+    document.getElementById('resumeBtn').classList.add('hidden');
+    startTimer();
+  }
+
+  function toggleSound() {
+    isMuted = !isMuted;
+    audio.muted = isMuted;
+  }
+
+  function showInstructions() {
+    const type = document.getElementById('exerciseSelect').value;
+    const inst = document.getElementById('instructions');
+    if (type && howToPlay[type]) {
+      inst.textContent = "📘 " + howToPlay[type];
+      inst.classList.remove('hidden');
+    } else {
+      inst.textContent = "ℹ Please select a breathing exercise first.";
+      inst.classList.remove('hidden');
+    }
+  }
+
+  function selectExercise() {
+    const type = document.getElementById('exerciseSelect').value;
+    if (type && messages[type]) {
+      document.getElementById('message').textContent = messages[type];
+      resumeBreathing();
+      seconds = 0;
+      startTimer();
+    }
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      seconds++;
+      timerEl.textContent = `⏱ Duration: ${seconds}s`;
+    }, 1000);
+  }
+
+  // Bubble Background Animation
+  const canvas = document.getElementById('bubbleCanvas');
+  const ctx = canvas.getContext('2d');
+  let bubbles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createBubbles() {
+    bubbles = Array.from({ length: 15 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 90 + 2,
+      speed: Math.random() * 1 + 0.5
+    }));
+  }
+
+  function animateBubbles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--bubble');
+    bubbles.forEach(b => {
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.fill();
+      b.y -= b.speed;
+      if (b.y < -10) b.y = canvas.height + 10;
+    });
+    requestAnimationFrame(animateBubbles);
+  }
+
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    createBubbles();
+  });
+
+  resizeCanvas();
+  createBubbles();
+  animateBubbles();
+</script>
+</body>
+</html>

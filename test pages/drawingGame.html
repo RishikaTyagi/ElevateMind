@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mandala Coloring</title>
+  <style>
+    :root {
+      --bg: #fefaf0;
+      --text: #222;
+      --accent: #70b9b0;
+      --palette: #eee;
+    }
+
+    body.dark {
+      --bg: #181828;
+      --text: #f0f0f0;
+      --accent: #9de3d0;
+      --palette: #2a2a3a;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    .navbar {
+      background: var(--accent);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .navbar button, .nav-select {
+      margin: 5px;
+      background: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .palette, .mandala-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .color {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      cursor: pointer;
+    }
+
+    .mandala-thumb {
+      width: 60px;
+      height: 60px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .mandala-thumb:hover {
+      transform: scale(1.1);
+      border-color: var(--accent);
+    }
+
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .svg-container {
+      width: 80%;
+      max-width: 400px;
+      height: auto;
+      margin-top: 20px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: white;
+      padding: 10px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+
+    .quote {
+      margin-top: 25px;
+      font-style: italic;
+      text-align: center;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Navigation Bar -->
+  <div class="navbar">
+    <div>
+      <button onclick="location.href='../index.html'">🏠 Dashboard</button>
+      <select class="nav-select" onchange="navigateGame(this.value)">
+        <option value="">Switch Game</option>
+        <option value="breathing.html">Deep Breathing</option>
+        <option selected>Mandala Coloring</option>
+        <option value="zengarden.html">Zen Garden</option>
+        <option value="affirmation.html">Affirmation Cards</option>
+        <option value="memory.html">Memory Match</option>
+        <option value="rainsounds.html">Rain Simulator</option>
+      </select>
+    </div>
+    <div>
+      <button onclick="toggleTheme()">🌓 Theme</button>
+      <button onclick="resetColors()">🔁 Restart</button>
+      <button onclick="window.location.href='../index.html'">❌ Close</button>
+    </div>
+  </div>
+
+  <!-- 🔹 Game Area -->
+  <h2>Mandala Coloring</h2>
+  <div class="main-area">
+    <div class="palette" id="palette"></div>
+
+    <div class="mandala-selector" id="mandalaSelector">
+      <!-- Thumbnails for Mandalas -->
+    </div>
+
+    <div class="svg-container" id="svgContainer">
+      <!-- Mandala SVG will be injected here -->
+    </div>
+
+    <div class="quote">🌸 “Coloring brings peace to the present moment.”</div>
+  </div>
+
+  <script>
+    const colors = ['#f28b82', '#fbbc04', '#fff475', '#ccff90', '#a7ffeb', '#cbf0f8', '#aecbfa', '#d7aefb', '#fdcfe8', '#e6c9a8'];
+    let selectedColor = colors[0];
+
+    const mandalas = [
+      {
+        id: 'mandala1',
+        svg: `<svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="90" stroke="#999" stroke-width="2" fill="#fff"/>
+          <path d="M100,10 L110,90 L190,100 L110,110 L100,190 L90,110 L10,100 L90,90 Z" fill="#fff" stroke="#999"/>
+          <circle cx="100" cy="100" r="40" fill="#fff" stroke="#999"/>
+        </svg>`
+      },
+      {
+        id: 'mandala2',
+        svg: `<svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="90" stroke="#999" stroke-width="2" fill="#fff"/>
+          <g stroke="#999" fill="#fff">
+            <ellipse cx="100" cy="40" rx="15" ry="30"/>
+            <ellipse cx="160" cy="100" rx="15" ry="30" transform="rotate(90 160 100)"/>
+            <ellipse cx="100" cy="160" rx="15" ry="30"/>
+            <ellipse cx="40" cy="100" rx="15" ry="30" transform="rotate(90 40 100)"/>
+          </g>
+          <circle cx="100" cy="100" r="10" fill="#fff" stroke="#999"/>
+        </svg>`
+      },
+      {
+        id: 'mandala3',
+        svg: `<svg viewBox="0 0 200 200">
+          <polygon points="100,10 120,60 180,60 130,90 150,150 100,110 50,150 70,90 20,60 80,60"
+           fill="#fff" stroke="#999" stroke-width="2"/>
+          <circle cx="100" cy="100" r="90" stroke="#999" stroke-width="1" fill="none"/>
+        </svg>`
+      }
+    ];
+
+    // Generate palette
+    const paletteDiv = document.getElementById('palette');
+    colors.forEach(color => {
+      const div = document.createElement('div');
+      div.className = 'color';
+      div.style.backgroundColor = color;
+      div.onclick = () => selectedColor = color;
+      paletteDiv.appendChild(div);
+    });
+
+    const svgContainer = document.getElementById('svgContainer');
+    const selector = document.getElementById('mandalaSelector');
+
+    // Load selected SVG
+    function loadSVG(index) {
+      svgContainer.innerHTML = mandalas[index].svg;
+      svgContainer.querySelector('svg').addEventListener('click', e => {
+        if (e.target.tagName !== 'svg') {
+          e.target.setAttribute('fill', selectedColor);
+        }
+      });
+    }
+
+    // Generate mandala thumbnails
+    mandalas.forEach((mandala, idx) => {
+      const div = document.createElement('div');
+      div.className = 'mandala-thumb';
+      div.innerHTML = mandala.svg;
+      div.onclick = () => loadSVG(idx);
+      selector.appendChild(div);
+    });
+
+    // Load first by default
+    loadSVG(0);
+
+    function resetColors() {
+      const shapes = svgContainer.querySelectorAll('svg *');
+      shapes.forEach(el => {
+        if (el.tagName !== 'svg') el.setAttribute('fill', '#fff');
+      });
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function navigateGame(file) {
+      if (file) window.location.href = file;
+    }
+  </script>
+</body>
+</html>

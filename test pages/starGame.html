@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starlight Catcher</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #d2f1e4, #a6d8f0);
+      color: #2c3e50;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0; padding: 0;
+      display: flex; flex-direction: column; align-items: center;
+      user-select: none;
+    }
+
+    /* Navigation bar */
+    nav {
+      width: 100%;
+      background: #e0f7fa;
+      padding: 12px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      margin: 0;
+      color: #00796b;
+      font-weight: 600;
+    }
+
+    nav .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    nav button {
+      background: #80cbc4;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    nav button:hover {
+      background: #4db6ac;
+    }
+
+    h1 {
+      margin: 25px 0 10px;
+      color: #00796b;
+    }
+
+    #gameContainer {
+      margin-top: 20px;
+      border: 3px solid #b2dfdb;
+      border-radius: 15px;
+      background: #e0f2f1;
+      box-shadow: 0 0 10px #b2dfdb;
+    }
+
+    canvas {
+      display: block;
+      background: radial-gradient(circle, #b2ebf2, #a7ffeb);
+      border-radius: 15px;
+    }
+
+    #infoPanel {
+      margin-top: 10px;
+      font-size: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    #infoPanel span {
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: #a7ffeb;
+      color: #004d40;
+    }
+
+    #controls {
+      margin: 20px 0;
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      background: #4db6ac;
+      border: none;
+      padding: 10px 18px;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: #26a69a;
+    }
+
+    button:disabled {
+      background: #80cbc4;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 20px;
+      text-align: center;
+      color: #00695c;
+    }
+
+    #howToPlay {
+      background: #e0f2f1;
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #b2dfdb;
+      max-width: 400px;
+      margin-top: 20px;
+    }
+
+    #howToPlay h3 {
+      margin-top: 0;
+      color: #00796b;
+    }
+
+    #topControls {
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    #topControls button {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+
+    #controls > button:not(#btnStart) {
+      display: none;
+    }
+
+    #btnStart {
+      background: #00796b;
+    }
+  </style>
+  <style>
+    body.light-mode {
+  background: linear-gradient(to bottom, #d2f1e4, #a6d8f0);
+  color: #2c3e50;
+}
+
+body.dark-mode {
+  background: linear-gradient(to bottom, #263238, #37474f);
+  color: #eceff1;
+}
+
+body.dark-mode nav {
+  background: #37474f;
+  color: #fff;
+}
+
+body.dark-mode nav h2 {
+  color: #ffffff;
+}
+
+body.dark-mode nav button {
+  background: #546e7a;
+  color: #eceff1;
+}
+
+body.dark-mode #gameContainer {
+  background: #455a64;
+  border-color: #607d8b;
+  box-shadow: 0 0 15px #607d8b;
+}
+
+body.dark-mode canvas {
+  background: radial-gradient(circle, #546e7a, #263238);
+}
+
+body.dark-mode #infoPanel span {
+  background: #607d8b;
+  color: #ffffff;
+}
+
+body.dark-mode #howToPlay {
+  background: #37474f;
+  color: #eceff1;
+  box-shadow: 0 0 15px #607d8b;
+}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>Starlight Catcher</h2>
+  <div class="nav-buttons">
+  <button onclick="location.reload()">Restart</button>
+  <button id="btnHowToPlay">How to Play</button>
+  <button id="toggleTheme">Switch to Dark Mode</button>
+</div>
+
+<!--  -->
+<div id="topControls">
+  <button id="btnPause" disabled>Pause</button>
+  <button id="btnResume" disabled>Resume</button>
+</div>
+
+</nav>
+<!--  -->
+<div id="gameContainer">
+  <canvas id="gameCanvas" width="480" height="320"></canvas>
+</div>
+
+<div id="infoPanel">
+  <span id="scoreDisplay">Score: 0</span>
+  <span id="levelDisplay">Level: 1</span>
+  <span id="livesDisplay">Lives: 3</span>
+</div>
+
+<div id="controls">
+  <button id="btnStart">Start Game</button>
+  <button id="btnDemo">Demo Play</button>
+</div>
+
+<div id="message"></div>
+
+<div id="howToPlay" style="display:none;">
+  <h3>How to Play</h3>
+  <ul>
+    <li>Use your mouse or arrow keys to move the catcher.</li>
+    <li>Catch stars falling from the sky.</li>
+    <li>3 lives only — don't miss too many stars!</li>
+    <li>Progress through levels to increase the challenge.</li>
+    <li>Stay calm and have fun!</li>
+  </ul>
+</div>
+
+<!-- JS (same logic, reuses your game loop code) -->
+<script>
+(() => {
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const width = canvas.width;
+  const height = canvas.height;
+
+  const catcher = { width: 80, height: 15, x: width / 2 - 40, y: height - 40, speed: 10 };
+  const starRadius = 10;
+
+  let stars = [];
+  let starFallSpeed = 2;
+  let starSpawnInterval = 1400;
+  let lastStarTime = 0;
+  let lives = 3, level = 1, score = 0;
+  let gameRunning = false, gamePaused = false, demoMode = false;
+
+  const maxLevel = 5;
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  const levelDisplay = document.getElementById('levelDisplay');
+  const livesDisplay = document.getElementById('livesDisplay');
+  const messageDisplay = document.getElementById('message');
+  const btnPause = document.getElementById('btnPause');
+  const btnResume = document.getElementById('btnResume');
+  const btnDemo = document.getElementById('btnDemo');
+  const btnStart = document.getElementById('btnStart');
+  const btnHowToPlay = document.getElementById('btnHowToPlay');
+  const howToPlay = document.getElementById('howToPlay');
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (!gameRunning || gamePaused || demoMode) return;
+    const rect = canvas.getBoundingClientRect();
+    let mouseX = e.clientX - rect.left;
+    catcher.x = mouseX - catcher.width / 2;
+    catcher.x = Math.max(0, Math.min(width - catcher.width, catcher.x));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!gameRunning || gamePaused || demoMode) return;
+    if (e.key === 'ArrowLeft') catcher.x = Math.max(0, catcher.x - catcher.speed);
+    if (e.key === 'ArrowRight') catcher.x = Math.min(width - catcher.width, catcher.x + catcher.speed);
+  });
+
+  class Star {
+    constructor(x, y, speed) {
+      this.x = x; this.y = y; this.speed = speed;
+    }
+    draw() {
+      ctx.save();
+      ctx.fillStyle = '#ffd54f';
+      ctx.shadowColor = '#fff59d';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, starRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    update() {
+      this.y += this.speed;
+    }
+  }
+
+  function drawCatcher() {
+    ctx.save();
+    ctx.fillStyle = '#009688';
+    ctx.shadowColor = '#80cbc4';
+    ctx.shadowBlur = 12;
+    ctx.fillRect(catcher.x, catcher.y, catcher.width, catcher.height);
+    ctx.restore();
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, width, height);
+  }
+
+  function isCaught(star) {
+    return star.y + starRadius >= catcher.y && star.x >= catcher.x && star.x <= catcher.x + catcher.width;
+  }
+
+  function updateInfo() {
+    scoreDisplay.textContent = `Score: ${score}`;
+    levelDisplay.textContent = `Level: ${level}`;
+    livesDisplay.textContent = `Lives: ${lives}`;
+  }
+
+  function resetGame() {
+    lives = 3;
+    level = 1;
+    score = 0;
+    gamePaused = false;
+    demoMode = false;
+    stars = [];
+    updateInfo();
+    messageDisplay.textContent = '';
+  }
+
+  function spawnStar() {
+    stars.push(new Star(Math.random() * (width - 2 * starRadius) + starRadius, -starRadius, starFallSpeed));
+  }
+
+  function updateLevelSettings() {
+    starFallSpeed = 2 + level * 0.5;
+    starSpawnInterval = 1500 - level * 200;
+    if (starSpawnInterval < 500) starSpawnInterval = 500;
+  }
+
+  function gameLoop(timestamp) {
+    if (!gameRunning) return;
+    if (gamePaused) return requestAnimationFrame(gameLoop);
+
+    clearCanvas();
+    if (timestamp - lastStarTime > starSpawnInterval) {
+      spawnStar();
+      lastStarTime = timestamp;
+    }
+
+    if (demoMode) {
+      if (stars.length) {
+        const target = stars[stars.length - 1];
+        const center = catcher.x + catcher.width / 2;
+        catcher.x += (target.x - center) * 0.05;
+      }
+    }
+
+    drawCatcher();
+    stars.forEach((star, i) => {
+      star.update();
+      star.draw();
+      if (isCaught(star)) {
+        score += 10;
+        stars.splice(i, 1);
+      } else if (star.y > height) {
+        lives--;
+        stars.splice(i, 1);
+        if (lives <= 0) {
+          messageDisplay.textContent = "Game Over. Breathe and try again.";
+          gameRunning = false;
+        }
+      }
+    });
+
+    if (score >= level * 100 && level < maxLevel) {
+      level++;
+      updateLevelSettings();
+      messageDisplay.textContent = `Level up! You're now at level ${level}`;
+      setTimeout(() => { messageDisplay.textContent = ''; }, 3000);
+    }
+
+    updateInfo();
+    requestAnimationFrame(gameLoop);
+  }
+
+  btnStart.onclick = () => {
+    resetGame();
+    gameRunning = true;
+    updateLevelSettings();
+    requestAnimationFrame(gameLoop);
+  };
+
+  btnPause.onclick = () => {
+    gamePaused = true;
+    btnPause.disabled = true;
+    btnResume.disabled = false;
+    messageDisplay.textContent = 'Game Paused';
+  };
+
+  btnResume.onclick = () => {
+    gamePaused = false;
+    btnPause.disabled = false;
+    btnResume.disabled = true;
+    messageDisplay.textContent = '';
+    requestAnimationFrame(gameLoop);
+  };
+
+  btnDemo.onclick = () => {
+    resetGame();
+    demoMode = true;
+    gameRunning = true;
+    btnPause.disabled = true;
+    btnResume.disabled = true;
+    requestAnimationFrame(gameLoop);
+  };
+
+  btnHowToPlay.onclick = () => {
+    howToPlay.style.display = howToPlay.style.display === 'none' ? 'block' : 'none';
+  };
+
+  updateInfo();
+})();
+</script>
+<script>
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+
+function setTheme(mode) {
+  document.body.classList.remove('light-mode', 'dark-mode');
+  document.body.classList.add(`${mode}-mode`);
+  toggleThemeBtn.textContent = mode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+  localStorage.setItem('theme', mode);
+}
+
+toggleThemeBtn.onclick = () => {
+  const currentMode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+  const newMode = currentMode === 'light' ? 'dark' : 'light';
+  setTheme(newMode);
+};
+
+const savedTheme = localStorage.getItem('theme') || 'light';
+setTheme(savedTheme);
+
+</script>
+</body>
+</html>

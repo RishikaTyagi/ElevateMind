@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoginPage</title>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <a href="../final pages/index.html">
+          <div class="logo">
+            <img
+              src="../svgFile/logo2.png"
+              alt="logo"
+              height="30px"
+              width="30px"
+            />
+            <p>ElevateMind</p>
+          </div>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="form-container">
+        <form id="sign-up-form" action="login.php" method="POST">
+          <h2>Sign-Up</h2>
+          <br />
+
+          <div id="username" class="username-container">
+            <label for="username-input">Username:</label>
+            <input type="text" id="username-input" name="username" />
+            <p class="error-msg"></p>
+          </div>
+
+          <div id="anonymous" class="anonymous-container">
+            <label for="anonymous-input">Anonymous Name:</label>
+            <input type="text" id="anonymous-input" name="anonymous" />
+          </div>
+
+          <div id="email" class="email-container">
+            <label for="email-input">Email ID:</label>
+            <input type="email" id="email-input" name="email" required />
+            <p class="error-msg"></p>
+          </div>
+          <div id="password" class="password-container">
+            <label for="password-input">Password:</label>
+            <input
+              type="password"
+              id="password-input"
+              name="password"
+              required
+            />
+            <p class="error-msg"></p>
+          </div>
+
+          <div id="confirm-password" class="confirm-password-container">
+            <label for="confirm-password-input">Confirm Password:</label>
+            <input
+              type="password"
+              id="confirm-password-input"
+              name="confirm-password"
+              required
+            />
+            <p class="error-msg"></p>
+          </div>
+
+          <a href="#">Forgot Password?</a>
+          <button type="submit" id="login-submit">Submit</button>
+          <button type="button" id="login-button">Login with Google</button>
+        </form>
+      </section>
+      <section class="side_img_contaioner">
+        <div class="side_img">
+          <img src="../svgFile/side-img1.png" alt="login side image" />
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>About</h3>
+          <p>
+            MentalHealthConnect is your calming space for wellness, journaling,
+            and support.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <p>Email: support@mentalhealthconnect.com</p>
+          <p><img src="../svgFile/x.svg" alt="logo"/><a>&nbsp;twitter</a></p>
+          <p>
+            <img src="../svgFile/instagram.svg" alt="logo"/><a
+              href="https://www.instagram.com/"
+              >&nbsp;@mentalhealth instagram</a
+            >
+          </p>
+          <p><img src="../svgFile/facebook.svg" alt="logo"/><a>&nbsp;facebook</a></p>
+          <p><img src="../svgFile/youtube.svg" alt="logo"/><a>&nbsp;youtube</a></p>
+          <p>Need help? <a href="#">&nbsp;&nbsp;Contact Us</a></p>
+        </div>
+      </div>
+
+      <div class="footer-motivation">
+        <span id="quote">“Healing isn’t linear, and that’s okay.”</span>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Feedback</a>
+        <span
+          >© 2025 MentalHealthConnect | Your wellness companion | All rights
+          reserved.</span
+        >
+      </div>
+    </footer>
+
+    <!-- <footer>
+      © 2025 MentalHealthConnect | Your wellness companion
+      <h2>Contact</h2>
+        <p>You can reach out to us for help and queries</p>
+        <div class="btns">
+            <button class="btns">linkdin</button>
+            <button class="btns">github</button>
+            <button class="btns" onclick="window.location.href='mailto:rishi123@gmail.com';">email</button>
+        </div>
+    </footer> -->
+    <script src="login.js"></script>
+  </body>
+</html>

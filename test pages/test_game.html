@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deep Breathing Guide</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --text: #222;
+      --accent: #6cb3a9;
+    }
+
+    body.dark {
+      --bg: #1e1e2f;
+      --text: #f4f4f4;
+      --accent: #8ae6d3;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .navbar {
+      background: var(--accent);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar button {
+      margin: 0 5px;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .circle {
+      width: 150px;
+      height: 150px;
+      margin: 50px auto;
+      border-radius: 50%;
+      background-color: var(--accent);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .theme-toggle, .restart-btn, .close-btn {
+      background: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .nav-select {
+      background: white;
+      border-radius: 4px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Navigation Bar -->
+  <div class="navbar">
+    <div>
+      <button onclick="location.href='../index.html'">🏠 Dashboard</button>
+      <select class="nav-select" onchange="navigateGame(this.value)">
+        <option value="">Switch Game</option>
+        <option value="breathing.html">Deep Breathing</option>
+        <option value="coloring.html">Mandala Coloring</option>
+        <option value="zengarden.html">Zen Garden</option>
+        <option value="affirmation.html">Affirmation Cards</option>
+        <option value="memory.html">Memory Match</option>
+        <option value="rainsounds.html">Rain Simulator</option>
+      </select>
+    </div>
+    <div>
+      <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+      <button class="restart-btn" onclick="restartGame()">🔁 Restart</button>
+      <button class="close-btn" onclick="window.location.href='../index.html'">❌ Close</button>
+    </div>
+  </div>
+
+  <!-- ✅ Intro Screen -->
+  <div id="intro" class="intro">
+    <h2>Welcome to the Deep Breathing Guide</h2>
+    <p>This calming animation helps you control your breath. Follow the circle’s rhythm: Inhale as it expands, exhale as it shrinks.</p>
+    <button onclick="startGame()">Start</button>
+  </div>
+
+  <!-- ✅ Main Breathing Circle -->
+  <div id="game" class="center hidden">
+    <div class="circle"></div>
+    <p>Inhale... Hold... Exhale...</p>
+  </div>
+
+  <script>
+    function startGame() {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('game').classList.remove('hidden');
+    }
+
+    function restartGame() {
+      document.getElementById('game').classList.add('hidden');
+      document.getElementById('intro').classList.remove('hidden');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function navigateGame(file) {
+      if (file) {
+        window.location.href = `../games/${file}`;
+      }
+    }
+  </script>
+</body>
+</html>

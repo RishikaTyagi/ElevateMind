@@ -1,0 +1,74 @@
+<section class="welcome-section"> 
+        <img src="profile-pic.png" alt="Profile" class="profile-pic">
+    </div>
+        <h1>Good Morning, Sarah!</h1>
+        <p>One step at a time, you're doing great.</p>
+</section>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard">
+        <!-- Left Column -->
+        <section class="left-column">
+            <div class="tile mood-input">
+                <h2>How are you feeling?</h2>
+                <div class="emoji-options">
+                    <span>😞</span>
+                    <span>😐</span>
+                    <span>🙂</span>
+                    <span>😊</span>
+                    <span>😁</span>
+                </div>
+            </div>
+
+            <div class="tile diary">
+                <h2>Diary</h2>
+                <p>Went for a walk in the park today. It was really refreshing.</p>
+                <button class="new-entry">New Entry</button>
+            </div>
+
+            <div class="tile ai-chat">
+                <h2>AI Chat</h2>
+                <img src="robot.png" alt="AI Robot" class="robot-img">
+                <button class="chat-button">Talk to Me</button>
+            </div>
+
+            <div class="tile todo-list">
+                <h2>To-Do List</h2>
+                <ul>
+                    <li><input type="checkbox"> Finish project report</li>
+                    <li><input type="checkbox" checked> Call with manager</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Right Column -->
+        <section class="right-column">
+            <div class="tile upcoming-events">
+                <h2>Upcoming Events</h2>
+                <ul>
+                    <li>Therapy Session</li>
+                    <li>Group Meeting</li>
+                </ul>
+            </div>
+
+            <div class="tile mood-graph">
+                <h2>Mood Over the Past Week</h2>
+                <img src="mood-graph.png" alt="Mood Graph" class="graph-img">
+            </div>
+
+            <div class="tile calendar">
+                <h2>April 2024</h2>
+                <img src="calendar.png" alt="Calendar" class="calendar-img">
+            </div>
+
+            <div class="tile sleep-input">
+                <h2>Sleep</h2>
+                <input type="time">
+            </div>
+
+            <div class="tile screen-time">
+                <h2>Screen Time</h2>
+                <p>2h 15m</p>
+            </div>
+        </section>
+    </main>

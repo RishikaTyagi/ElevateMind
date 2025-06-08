@@ -1,0 +1,49 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+
+const app = express();
+app.use(express.json());
+app.use(cors());
+
+mongoose.connect("mongodb://localhost:27017/mentalHealthDB", {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+});
+
+const UserSchema = new mongoose.Schema({
+    name: String,
+    moodLogs: [{ type: String, date: Date }],
+    toDoList: [String],
+    events: [String],
+});
+
+const User = mongoose.model("User", UserSchema);
+
+app.post("/add-mood", async (req, res) => {
+    const { name, mood } = req.body;
+    const user = await User.findOne({ name });
+    if (user) {
+        user.moodLogs.push({ type: mood, date: new Date() });
+        await user.save();
+    }
+    res.send("Mood Added");
+});
+
+app.post("/add-task", async (req, res) => {
+    const { name, task } = req.body;
+    const user = await User.findOne({ name });
+    if (user) {
+        user.toDoList.push(task);
+        await user.save();
+    }
+    res.send("Task Added");
+});
+
+app.get("/get-data", async (req, res) => {
+    const { name } = req.query;
+    const user = await User.findOne({ name });
+    res.json(user);
+});
+
+app.listen(5000, () => console.log("Server running on port 5000"));

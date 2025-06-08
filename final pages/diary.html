@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary/Journal</title>
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+  <style>
+    *{
+      padding:0px;
+      margin:0px;
+    }
+    body{
+      display: flex;
+      flex-flow: column;
+      /* justify-content: center;
+      align-items: center; */
+      font-family: 'Times New Roman', Times, serif;
+      font-size:medium;
+      font-family:cursive;
+      background-color: #FAF4EF;
+      color: #333;
+    }
+    header{
+      padding:10px;
+      display: flex;
+      background-color: #D9A5B3;
+      width:auto;
+      justify-content:space-between;
+      align-items:flex-end;
+  }.logo{
+      display: flex;
+      justify-content:space-between;
+      align-items: center;
+    }.logo p{
+      color:#37474f;
+      font-weight:900;
+      font-family:cursive;
+      padding-left:10px;
+    }.logo img{
+      padding:2px;
+      border-radius:20px;    
+    }.nav a{
+      background-color: #ffdcd1;
+      border:#C1B2A9;
+      border-radius:30px;
+      cursor: pointer;
+      padding: 4px;
+      color:#37474f;
+      text-decoration:none;
+      font-size: small;
+      border-radius:10px;
+      border:1px ridge transparent;
+    }.nav-button:hover , .nav a:hover{
+      background-color:#F2B5A3;
+    }.nav-icon{
+      display:none;}
+  
+  
+  
+  /* 
+      color:#f5f0f0;
+      text-align:center;
+      padding:1px;
+      /* margin-left:10px; */
+      /* margin-right:7px;
+      height:30px;
+      width:70px;
+      border-radius:30px;; */ 
+  /* #diary-navigation button{
+      color:#f5f0f0;
+      text-align:center;
+      padding:1px;
+      margin-left:10px;
+      margin-right:7px;
+      height:30px;
+      width:70px;
+      border-radius:30px;;
+  } */
+  
+  
+  /* top area  */
+  .diary-toparea{
+    background-color: #FDF6EE;
+    border: #C1B2A9;
+    border-style: ridge;
+    border-width:0.8px;
+    padding: 10px 20px 10px 20px;
+    height:auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content:space-between;
+  }
+  h1 {
+    /* background-color: #e60000; */
+    /* align-self:self-start; */
+    text-align: center;
+    color: #D0AAA8;
+  }
+  
+  label{
+    margin-left: 30px;
+      color: #D0AAA8;
+      font-size:16px;
+      /* background-color: #4CAF50; */
+  }
+  .SelectorBox{
+    display: flex;
+    justify-content:space-between;
+    align-items:center;
+    /* width:1000px; */
+  }
+  
+  
+  select {
+    border-radius:10px;
+    padding: 5px;
+    margin-top: 10px;
+  }
+  #fontSelector{
+      width:80px;
+      color:#3C3C3C;
+      border: #C1B2A9;
+      border-style: ridge;
+      border-width:0.8px;
+  
+  }
+  .diary-toparea button{
+      width: 50px;
+      background-color: #fbefe1;
+      border: #C1B2A9;
+      border-style: ridge;
+      border-width:0.8px;
+  
+  }
+  .diary-textarea{
+      width:100;
+      display:flex;
+      flex-flow:column;
+      justify-content: center;
+      align-items: center;
+  }
+  
+  .emoji-picker {
+    display: none;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #fff;
+    position: absolute;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+  
+  
+  /* text page */
+  textarea {
+      background-color: #FDF6EE;
+      color:#3C3C3C;
+      width: 93%;
+      padding: 10px;
+      border: 1px solid #C1B2A9;
+      border-radius: 8px;
+      font-size: 16px;
+      resize: none;
+  }
+  button {
+    width: 130px;
+    padding: 10px;
+    background-color: #F2B5A3;
+    color: white;
+    border:#C1B2A9;
+    border-radius:30px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    box-shadow: #333;
+  }
+  
+  button:hover {
+    background-color: #eaaa97;
+  }
+  
+  h2 {
+    margin-top: 20px;
+    color: #D0AAA8;
+  }.entry {
+    padding: 10px;
+    margin:10px;
+    border-radius: 4px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color:#FDF6EE;
+    border: 1px solid #C1B2A9;
+    cursor: pointer;
+  
+  }
+  .entry-content {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      flex-grow: 1;
+    margin-left: 10px;
+    width: 20%;
+   /* background-color: #e60000; */
+  }
+  .entry .emoji {
+    font-size: 24px;
+    margin-right: 8px;
+  }
+  
+  .entry .entry-date {
+    font-weight: bold;
+    flex-grow: 1;
+  }
+  
+  .entry p {
+    margin: 5px 0;
+    display:block;
+  }
+  
+  .entry.open p {
+    display: block;
+    white-space: pre-wrap;
+  }
+  
+  .entry button {
+    background-color: #fd7f7f;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 40px;
+    cursor: pointer;
+    margin-top: 5px;
+    align-self: flex-end;
+    width:35px
+  }
+  .entry button:hover {
+    background-color: #c34646;
+  }
+  @media(max-width: 700px){
+    header{
+      padding:10px;
+      background-color:#D9A5B3;
+    }.logo{
+      flex-direction:column;
+      justify-content:center;
+      align-items: center;
+      width:18%;
+      font-size:x-small;
+    }header{
+      padding-left: 10px;
+      padding-right: 10px;
+    }.nav-link{
+      display:none;
+    }.nav-icon{
+      display:inline-block;
+    }.nav-icon img{
+      width:17px;
+    }
+    .diary-toparea h1{
+      font-size: la;
+    }
+    label{
+      font-size: x-small;
+    }
+    .fontSelector, .emoji-container{
+      display:flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    #fontSelector{
+      width:50px;
+      color:#3C3C3C;
+      border: #C1B2A9;
+      border-style: ridge;
+      border-width:0.8px;
+  }
+  .diary-toparea{
+    align-items: center;
+  }
+  }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+            <p>ElevateMind</p>
+        </div>
+         <nav class="nav">
+            <!-- home -->
+             <a href="../final pages/index.html" class="nav-link">HOME</a>
+             <a href="../final pages/index.html" class="nav-icon">
+                <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
+             <!-- dashboard -->
+             <a href="../final pages/dashboardtest.html" class="nav-link">DASHBOARD</a>
+             <a href="../final pages/dashboardtest.html" class="nav-icon">
+                <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
+             <!-- todo -->
+             <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
+             <a href="../final pages/to-do.html" class="nav-icon">
+                <img src="../svgFile/todoicon.svg" alt="TODO-ICON" title=" TO-DO "></a>
+             <!-- mood tracker -->
+             <a href="../final pages/moodtrack.html" class="nav-link">MOOD_TRACK</a>
+             <a href="../final pages/moodtrack.html" class="nav-icon">
+                <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MOOD-TRACK"></a>
+             <!-- resources -->
+             <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
+             <a href="../final pages/resources.html" class="nav-icon">
+                <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+             <!-- personal space icon -->
+             <a href="../final pages/diary.html" class="nav-link">DIARY</a>
+             <a href="../final pages/diary.html" class="nav-icon">
+                <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
+             <!-- therapy chat -->
+             <a href="../final pages/chatbot.html" class="nav-link">AI_THERAPY</a>
+             <a href="../final pages/chatbot.html" class="nav-icon">
+                <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
+             <!-- login  -->
+             <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
+             <a href="../final pages/login.html" class="nav-icon">
+                <img src="../svgFile/loginicon.svg" alt="LOGIN-ICON" title="LOGIN-PAGE"></a>
+         </nav>
+</header>
+<main class="container">
+  <section class="diary-toparea">
+    <h1>My Diary</h1>
+    <!-- Font Selector -->
+     <div class="SelectorBox">
+      <div class="fontSelector">
+        <label for="fontSelector">Choose Font:&nbsp;&nbsp;</label>
+        <select id="fontSelector">
+            <option value="Arial">Arial</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Brush Script MT">Brush Script MT</option>
+            <option value="cursive">Cursive</option>
+            <option value="Verdana">Verdana</option>
+        </select>
+      </div>
+
+    <!-- Emoji Mood Selector -->
+     <div class="emoji-container">
+        <label for="moodEmoji">Select Mood Emoji:</label>
+        <button id="emojiButton">🙂 </button>
+        <div id="emojiPicker" class="emoji-picker">
+        <span>😊</span><span>😂</span><span>😢</span><span>😎</span><span>😍</span>
+        <span>😴</span><span>🤔</span><span>🤩</span><span>🥺</span>
+        </div>
+     </div>
+    </div>
+</section>
+<br>
+    <div class="diary-textarea">
+    <!-- Journal Entry -->
+        <textarea id="journalEntry" placeholder="Write your thoughts here..." rows="10" cols="50"></textarea><br>
+    <button id="saveButton">Save Entry</button>
+    </div>
+    <!-- Past Entries -->
+    <div id="past-entry">
+        <h2>Your Past Entries:</h2>
+        <div id="entries-container">
+            <div id="entriesList"></div>
+        </div>
+    </div>
+</main>
+<footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>About</h3>
+          <p>
+            MentalHealthConnect is your calming space for wellness, journaling,
+            and support.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <p>Email: support@mentalhealthconnect.com</p>
+          <div class="social-contact">
+          <p><img src="../svgFile/x.svg" alt="logo"/><a>&nbsp;twitter</a></p>
+          <p>
+            <img src="../svgFile/instagram.svg" alt="logo"/><a
+              href="https://www.instagram.com/"
+              >&nbsp;@mentalhealth instagram</a>
+          </p>
+          <p><img src="../svgFile/facebook.svg" alt="logo"/><a>&nbsp;facebook</a></p>
+          <p><img src="../svgFile/youtube.svg" alt="logo"/><a>&nbsp;youtube</a></p>
+          </div>
+          <p>Need help? <a href="#">&nbsp;&nbsp;Contact Us</a></p>
+        </div>
+      </div>
+
+      <div class="footer-motivation">
+        <span id="quote">“Healing isn’t linear, and that’s okay.”</span>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Feedback</a>
+        <span
+          >© 2025 MentalHealthConnect | Your wellness companion | All rights
+          reserved.</span
+        >
+      </div>
+    </footer>
+
+  <script>
+   const saveButton = document.getElementById('saveButton');
+const journalEntry = document.getElementById('journalEntry');
+const entriesList = document.getElementById('entriesList');
+const fontSelector = document.getElementById('fontSelector');
+const emojiButton = document.getElementById('emojiButton');
+const emojiPicker = document.getElementById('emojiPicker');
+
+let selectedEmoji = '🙂';
+
+// Load saved entries and preferences on page load
+window.onload = () => {
+  loadFontPreference();
+  loadEntries();
+};
+
+// Font change listener
+fontSelector.addEventListener('change', (e) => {
+  const selectedFont = e.target.value;
+  journalEntry.style.fontFamily = selectedFont;
+  localStorage.setItem('selectedFont', selectedFont); // Save to localStorage
+});
+
+// Load saved font from localStorage
+function loadFontPreference() {
+  const savedFont = localStorage.getItem('selectedFont');
+  if (savedFont) {
+    journalEntry.style.fontFamily = savedFont;
+    fontSelector.value = savedFont;
+  }
+}
+
+// Emoji picker toggle
+emojiButton.addEventListener('click', () => {
+  emojiPicker.style.display = emojiPicker.style.display === 'none' ? 'block' : 'none';
+});
+
+// Emoji selection
+emojiPicker.addEventListener('click', (e) => {
+  if (e.target.tagName === 'SPAN') {
+    selectedEmoji = e.target.innerText;
+    emojiButton.textContent = `${selectedEmoji}`;
+    emojiPicker.style.display = 'none';
+  }
+});
+
+// Save entry
+saveButton.addEventListener('click', () => {
+  const entryText = journalEntry.value.trim();
+
+  if (entryText !== "") {
+    saveEntry(entryText, selectedEmoji);
+    journalEntry.value = "";
+  } else {
+    alert("Please write something in your journal before saving.");
+  }
+});
+
+// Save entry to localStorage
+function saveEntry(text, emoji) {
+  let entries = JSON.parse(localStorage.getItem('journalEntries')) || [];
+  const newEntry = {
+    text: text,
+    emoji: emoji,
+    date: new Date().toLocaleString(),
+  };
+  entries.push(newEntry);
+  localStorage.setItem('journalEntries', JSON.stringify(entries));
+  loadEntries();
+}
+
+// Load entries from localStorage
+function loadEntries() {
+  const entries = JSON.parse(localStorage.getItem('journalEntries')) || [];
+  entriesList.innerHTML = "";
+  entries.forEach((entry, index) => {
+    const entryElement = document.createElement('div');
+    entryElement.classList.add('entry');
+    entryElement.innerHTML = `
+      <span class="emoji">${entry.emoji}</span>
+      <div class="entry-content">
+        <strong>${entry.date}</strong>
+        <p>${entry.text}</p>
+      </div>
+      <button onclick="deleteEntry(${index})">X</button>
+    `;
+    entriesList.appendChild(entryElement);
+  });
+}
+
+// Delete entry by index
+function deleteEntry(index) {
+  let entries = JSON.parse(localStorage.getItem('journalEntries')) || [];
+  entries.splice(index, 1);
+  localStorage.setItem('journalEntries', JSON.stringify(entries));
+  loadEntries();
+}
+
+    </script>
+</body>
+</html>

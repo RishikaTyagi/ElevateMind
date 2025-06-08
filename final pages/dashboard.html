@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentalHealthConnect Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.botpress.cloud/webchat/v2.4/inject.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+                <p>ElevateMind</p>
+            </div>
+             <nav class="nav">
+                <!-- home -->
+                 <a href="../final pages/index.html" class="nav-link">HOME</a>
+                 <a href="../final pages/index.html" class="nav-icon">
+                    <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
+                 <!-- dashboard -->
+                 <a href="../final pages/dashboardtest.html" class="nav-link">DASHBOARD</a>
+                 <a href="../final pages/dashboardtest.html" class="nav-icon">
+                    <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
+                 <!-- todo -->
+                 <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
+                 <a href="../final pages/to-do.html" class="nav-icon">
+                    <img src="../svgFile/todoicon.svg" alt="TODO-ICON" title=" TO-DO "></a>
+                 <!-- mood tracker -->
+                 <a href="../final pages/moodtrack.html" class="nav-link">MOOD_TRACK</a>
+                 <a href="../final pages/moodtrack.html" class="nav-icon">
+                    <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MOOD-TRACK"></a>
+                 <!-- resources -->
+                 <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
+                 <a href="../final pages/resources.html" class="nav-icon">
+                    <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+                 <!-- personal space icon -->
+                 <a href="../final pages/diary.html" class="nav-link">DIARY</a>
+                 <a href="../final pages/diary.html" class="nav-icon">
+                    <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
+                 <!-- therapy chat -->
+                 <a href="../final pages/chatbot.html" class="nav-link">AI_THERAPY</a>
+                 <a href="../final pages/chatbot.html" class="nav-icon">
+                    <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
+                 <!-- login  -->
+                 <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
+                 <a href="../final pages/login.html" class="nav-icon">
+                    <img src="../svgFile/loginicon.svg" alt="LOGIN-ICON" title="LOGIN-PAGE"></a>
+             </nav>
+    </header>
+    <main>
+        <section class="left-section">
+            <div class="welcome-sec"><img src="../svgFile/profile.jpg" alt="Profile" class="profile-pic" style="height: 120px; width:120px; border-radius: 50px;">
+            <h1>Good Morning, Sarah!</h1>
+            <p>One step at a time, you're doing great.</p></div>
+            <div class="left-container">
+                <div class="left-div">
+                    <div class="tile-ai-chat">
+                        <h2>AI Chat</h2>
+                        <img src="../svgFile/webimgrobot.png" alt="AI Robot" class="robot-img" style="height: 150px;">
+                        <a class="chat-button" href="../final pages/chatbot.html" >Want ro talk?</a>
+                    </div>
+                </div>
+                <div class="right-div">
+                    <div class="tile-mood-input">
+                        <h2>How are you feeling?</h2>
+                        <div class="emoji-options">
+                            <span>😞</span>
+                            <span>😐</span>
+                            <span>🙂</span>
+                            <span>😊</span>
+                            <span>😁</span>
+                        </div>
+                    </div>
+                    <div class="tile-sleep-input">
+                        <h2>Sleep</h2>
+                        <div>
+                            <input type="number" id="hours" name="hours" min="0" max="24"placeholder="HR">:
+                            <input type="number" id="minutes" name="minutes" min="0" max="59"placeholder="MIN"></div>
+                    </div>
+        
+                    <div class="tile-screen-time">
+                        <h2>Screen Time</h2>
+                        <div>
+                            <input type="number" id="hours" name="hours" min="0" max="24"placeholder="HR">:
+                            <input type="number" id="minutes" name="minutes" min="0" max="59"placeholder="MIN"></div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="calendarBox">
+                <div class="calendar-header">
+                  <button id="prev-month" type="button"><img src="../svgFile/previousIcon.svg" alt="Previous" style="height: 20px;" ></button>
+                  <div id="month-year"></div>
+                  <button id="next-month" type="button"><img src="../svgFile/nexticon.svg" alt="Next" style="height: 20px;" ></button>
+                </div>
+                <div class="calendar-body">
+                  <div class="calendar-weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                  </div>
+                  <div class="calendar-dates">
+                    <!-- Dates will be populated here -->
+                  </div>
+                </div>
+                <script src="calenderscript.js"></script>
+              </div>
+        </section>
+        <section class="right-section">
+            <div class="tile todo-list">
+                <h2>To-Do List</h2>
+                <ul>
+                    <li><input type="checkbox"> Finish project report</li>
+                    <li><input type="checkbox" checked> Call with manager</li>
+                </ul>
+            </div>
+            <div class="tile upcoming-events">
+                <h2>Upcoming Events</h2>
+                <ul>
+                    <li>Therapy Session</li>
+                    <li>Group Meeting</li>
+                </ul>
+            </div>
+            <div class="tile-diary">
+                <h2>Diary</h2>
+                <p>Went for a walk in the park today. It was really refreshing.</p>
+                <a href="../final pages/diary.html"><img src="../svgFile/add-button.svg" style="height:30px;" alt="add"></a>
+            </div>
+        </section>
+        <section class="chat_Buddy">
+           
+  </section>
+    </main>
+<footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>About</h3>
+          <p>
+            MentalHealthConnect is your calming space for wellness, journaling,
+            and support.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <p>Email: support@mentalhealthconnect.com</p>
+          <div class="social-contact">
+          <p><img src="../svgFile/x.svg" alt="logo"/><a>&nbsp;twitter</a></p>
+          <p>
+            <img src="../svgFile/instagram.svg" alt="logo"/><a
+              href="https://www.instagram.com/"
+              >&nbsp;@mentalhealth instagram</a>
+          </p>
+          <p><img src="../svgFile/facebook.svg" alt="logo"/><a>&nbsp;facebook</a></p>
+          <p><img src="../svgFile/youtube.svg" alt="logo"/><a>&nbsp;youtube</a></p>
+          </div>
+          <p>Need help? <a href="#">&nbsp;&nbsp;Contact Us</a></p>
+        </div>
+      </div>
+
+      <div class="footer-motivation">
+        <span id="quote">“Healing isn’t linear, and that’s okay.”</span>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Feedback</a>
+        <span
+          >© 2025 MentalHealthConnect | Your wellness companion | All rights
+          reserved.</span
+        >
+      </div>
+    </footer>
+     <style>
+  #webchat .bpWebchat {
+    position: unset;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+  }
+</style>
+<!-- <div id="webchat"></div> -->
+<script>
+  window.botpress.on('webchat:ready', () => {
+      // You can auto-open if you want: window.botpress.open();
+    });
+
+     window.botpress.init({
+  "botId": "2fc6f493-1277-4fbc-9f99-b3fb8fb29dd9",
+  "clientId": "664f9b43-6c64-49c5-a191-dfde38374f51",
+  "configuration": {
+    "botName": "ChatBuddy",
+    "color": "#f0beb7",
+    "variant": "solid",
+    "themeMode": "light",
+    "fontFamily": "inter",
+    "radius": 1,
+    "additionalStylesheetUrl": "https://files.bpcontent.cloud/2025/05/18/14/20250518143737-QHUN4TY6.css",
+    "allowFileUpload": false
+  }});
+  </script>
+</body>
+</html>

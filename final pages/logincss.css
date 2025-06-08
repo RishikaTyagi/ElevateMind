@@ -1,0 +1,323 @@
+<style>
+      * {
+        padding: 0px;
+        margin: 0px;
+      }
+      body {
+        overflow: auto;
+        min-height: 100dvh;
+        height: auto;
+        max-width: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-family: "Times New Roman", Times, serif;
+        font-size: large;
+        font-family: cursive;
+        /* padding:0px;
+    margin:0px;
+    width:auto;
+    height: auto;
+    font-family: 'Times New Roman', Times, serif;
+    font-size:large;
+    font-family:cursive; */
+        /* display: flex;
+        justify-content: space-between; */
+        
+        /* flex-direction: column; */
+        /* background: linear-gradient(to bottom right,#f7d9dea3 ,rgba(255, 255, 255, 0.634),#ead6e4ae),url('../svgFile/loginbg.png'); */
+        background: linear-gradient(to bottom right, #fff8f0a3, #c8e6c9ae);
+        /* background-repeat:no-repeat;
+    background-position: center;
+    background-size: cover; */
+        /* background-color: #c24c21; */
+      }
+      main {
+        /* background-color: #007bff; */
+        width: auto;
+        max-width: 100%;
+        display: flex;
+        justify-content: space-between;
+        font-family: Arial, sans-serif;
+        padding-bottom: 20px;
+      }
+      header {
+        width: 100%;
+        /* padding-left: 10px; */
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+      }
+      .logo {
+        margin-left: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .logo p {
+        margin: auto;
+        color: #37474f;
+        font-size: large;
+        font-weight: 900;
+        font-family: cursive;
+      }
+      .logo img {
+        width: 35px;
+        padding: 2px;
+        border-radius: 20px;
+      }
+      .nav a[href="../final pages/index.html"] {
+        color: transparent;
+      }
+      .form-container {
+        width: 80%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      form {
+        margin: 20px;
+
+        background: rgba(240, 237, 237, 0.464);
+        backdrop-filter: blur(4.5px);
+        -webkit-backdrop-filter: blur(3px);
+        padding: 20px 40px;
+        border-radius: 20px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        width: 450px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      } /* Form heading */
+      h2 {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: #383636;
+        margin-top: 10px;
+      } /* Input fields */
+      label {
+        display: block;
+        text-align: left;
+        margin-left: 30px;
+        margin-bottom: 4px;
+        font-size: 15px;
+        color: #555;
+      }
+      input {
+        width: 80%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+      } /*error message*/
+      .error-msg {
+        position: relative;
+        bottom: 20px;
+        font-size: 12px;
+        color: #c24c21;
+        text-align: left;
+      } /* Buttons */
+      button {
+        width: 60%;
+        padding: 10px;
+        background-color: #71b1f5;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        align-self: center;
+        margin-bottom: 10px;
+      }
+      button:hover {
+        background-color: #2471c3;
+      } /* Google login button */
+      button[type="button"] {
+        background-color: #fb7563;
+      }
+      button[type="button"]:hover {
+        background-color: #d85746;
+      } /* Forgot Password link */
+      a {
+        display: block;
+        text-decoration: none;
+        color: #007bff;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .side_img {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+      }
+      .side_img img {
+        height: auto;
+        width: 100%;
+      }
+      /* }footer{
+    height:100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-size: medium;
+    flex-direction: column;
+    padding:20px;
+    color: #555;
+    background-color:#c8e6c9 ;
+} */
+  @media screen and (max-width: 768px) {
+    .side_img_contaioner{
+      display:none;
+    }main{
+      justify-content: center;
+    }
+      /* width: 100%;
+      padding:20px; */
+  }
+    </style>
+    <style>
+      /* Footer Styles */
+      footer {
+        padding-bottom:20px;
+        overflow-x: hidden;
+        background-color: #c8e6c9;
+        width: 100%;
+        max-width: 100%;
+        color: #333;
+        font-family: cursive;
+      }
+
+      .footer-container {
+         padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+        max-width: 100%;
+        margin: 0 auto;
+        font-size:15px;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-column h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #2f4f4f;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column li {
+        margin-bottom: 8px;
+      }
+
+      .footer-column a {
+        color: #00695c;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column a:hover {
+        text-decoration: underline;
+        color: #004d40;
+      }
+
+      .footer-motivation {
+        text-align: center;
+        margin: 30px auto 10px;
+        font-style: italic;
+        font-size: 16px;
+        color: #4e6c50;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .footer-bottom a {
+        margin-right: 15px;
+        color: #00796b;
+        text-decoration: none;
+      }
+
+      .footer-bottom a:hover {
+        text-decoration: underline;
+      }
+      .footer-column p {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+      }
+
+      @media screen and (max-width: 768px) {
+        .footer-container {
+          font-size: 12px;
+          justify-content: space-around;
+          flex-direction: column;
+          /* align-items: cent; */
+        }
+      }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

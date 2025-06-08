@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to-do-list-and-calender </title>
+
+    <style>
+        *{
+            padding:0px;
+            margin:0px;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }img,video{
+            width:100%;
+            object-fit:cover;
+            border-radius: 50px;
+        }header{
+            padding:10px;
+            background-color:	#FFABAB ;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }header button{
+            padding:5px;
+            width:60px;
+            background-color:		 #D8B5A5;
+            border:1px ridge black;
+            box-shadow:1px 2px 5px rgba(36, 36, 36, 0.685) ;
+            border-radius:12px;
+        }
+        main{
+            background-color:#FFF8E1 ;
+            width:100%
+        }
+        /* to do container  */
+        .to-do-container{
+            margin:20px;
+            
+            padding:20px;
+            background-color: #FFE4C4;
+            border-radius:30px;
+            border-radius: 10px;
+            border: 1px ridge black;
+            display: flex;
+            flex-direction:column;
+            justify-content: space-around;
+            align-items:center;
+        }#input-box{
+            width:90%;
+            padding:7px;
+            border-radius: 10px;
+            border: 1px ridge black;
+            background-color: aqua;
+            display: flex;
+            justify-content: space-around;
+            box-shadow:1px 2px 10px rgba(36, 36, 36, 0.685) ;
+        }
+        input{
+            width:90%;
+            background-color: ;
+            border-radius: 8px;
+            box-shadow:1px 2px 5px rgba(36, 36, 36, 0.685) ;
+        }
+        #input-box button{
+            background-color:#ffffff74;
+            border-radius: 15px;
+            box-shadow:1px 1px 5px rgba(36, 36, 36, 0.685) ;
+          }
+          #list-item-box{
+            width:90%;
+            /* justify-content:; */
+            /* background-color: aqua; */
+        }
+        ul{
+            list-style-type:none;
+            /* width:100%; */
+            display:flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: aqua;
+            /* margin:/px; */
+        }
+        li{
+            /* width:430px; */
+            /* flex-grow:88; */
+            background-color: #FFABAB;
+            margin:3px;
+            padding: 6px;
+            border-radius: 15px;
+            box-shadow:1px 1px 5px rgba(36, 36, 36, 0.685) ;
+        }li button{
+            border-radius: 5px;
+            padding:1px;
+            /* box-shadow:1px 1px 5px rgba(36, 36, 36, 0.685) ; */
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header>
+       <h1>MY Planner</h1>
+        <nav>
+            <button>#home</button>
+            <button>#home</button>
+            <button>#home</button>
+            <button>#home</button>
+            <button>#home</button>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <nav>
+                <button>#home</button>
+                <button>#home</button>
+            </nav>
+        </section>
+        <section class="to-do-section">
+            <!-- to do container  -->
+            <div class="to-do-container">
+                <h2>My To-Do List</h2>
+                <br>
+                <!-- add task -->
+                <div id="input-box">
+                    <input type="text" placeholder="    Enter your task">
+                    <span id="task-add">
+                        <button id="task-add-button" onclick="newElement()" >
+                            <img src="../svgfile/add-button.svg" alt="add-button" height="20px">
+                        </button>
+                    </span>
+                </div>
+                <br>
+                <!-- task list  -->
+                <div id="list-item-box">
+                    <ul id="my-list-element">
+                        <li >
+                        <button>
+                            <img src="../svgfile/checkbox-unchecked.svg" height="20x" alt="tickbox"/>
+                        </button>
+                        &nbsp;jssjsujsusjsjsujsusjusjsusjsusj
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <br><hr><br>
+            <div class="calendar-box">
+                <img src="//"/>
+                <h3>monthname</h3>
+                <div id="calender-container">
+                  
+                </div>               
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <li>
+    <button>
+        <img src="../svgfile/checkbox-unchecked-svgrepo-com.svg" height="20x" alt="tickbox"/>
+    </button>&nbsp;&nbsp;judjdudjdujduejdujd
+</li>
+<li><button><img src="../svgfile/checkbox-unchecked-svgrepo-com.svg" height="20x" alt="tickbox"/></button>&nbsp;&nbsp;hello</li> -->
