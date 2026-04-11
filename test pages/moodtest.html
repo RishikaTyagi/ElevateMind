@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Tracker</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f8f6;
+  color: #333;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.calendar-section, .input-section, .chart-section {
+  margin: 20px 0;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.emoji-input {
+  font-size: 26px;
+  margin: 10px 0;
+}
+
+.emoji {
+  cursor: pointer;
+  margin-right: 10px;
+  transition: transform 0.2s;
+}
+
+.emoji.selected {
+  transform: scale(1.4);
+  border: 2px solid #00796b;
+  border-radius: 50%;
+  padding: 5px;
+}
+
+input, textarea {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day {
+  padding: 10px;
+  border-radius: 6px;
+  background: #e0e0e0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.day[data-mood="Happy"] { background: #a5d6a7; }
+.day[data-mood="Sad"] { background: #ef9a9a; }
+.day[data-mood="Angry"] { background: #ffab91; }
+.day[data-mood="Excited"] { background: #fff59d; }
+.day[data-mood="Anxious"] { background: #b0bec5; }
+
+.day.selected {
+  outline: 3px solid #4db6ac;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mood Tracker</h1>
+
+    <div class="calendar-section">
+      <h2>Select a Date</h2>
+      <div id="calendar"></div>
+    </div>
+
+    <div class="input-section">
+      <h3>Selected Date: <span id="selectedDate">None</span></h3>
+
+      <label>Choose your mood:</label>
+      <div class="emoji-input">
+        <span class="emoji" data-mood="Happy">😊</span>
+        <span class="emoji" data-mood="Sad">😢</span>
+        <span class="emoji" data-mood="Angry">😠</span>
+        <span class="emoji" data-mood="Excited">😄</span>
+        <span class="emoji" data-mood="Anxious">😟</span>
+      </div>
+
+      <textarea id="noteText" placeholder="Optional note..."></textarea>
+      <input type="text" id="emotionText" placeholder="Describe how you're feeling" />
+      <button onclick="saveMood()">Save Mood</button>
+    </div>
+
+    <div class="chart-section">
+      <h2>Weekly Mood Chart</h2>
+      <canvas id="weeklyChart"></canvas>
+
+      <h2>Monthly Mood Chart</h2>
+      <canvas id="monthlyChart"></canvas>
+    </div>
+  </div>
+
+  <script src="moodtest.js"></script>
+  <!-- <script>
+    let selectedMood = null;
+let selectedDate = null;
+let moodData = JSON.parse(localStorage.getItem("moodData") || "{}");
+
+document.querySelectorAll(".emoji").forEach(emoji => {
+  emoji.addEventListener("click", () => {
+    document.querySelectorAll(".emoji").forEach(e => e.classList.remove("selected"));
+    emoji.classList.add("selected");
+    selectedMood = emoji.dataset.mood;
+  });
+});
+
+function saveMood() {
+  if (!selectedDate) return alert("Please select a date from the calendar.");
+  if (!selectedMood) return alert("Please select a mood emoji.");
+
+  const note = document.getElementById("noteText").value;
+  const emotion = document.getElementById("emotionText").value;
+
+  moodData[selectedDate] = { mood: selectedMood, note, emotion };
+  localStorage.setItem("moodData", JSON.stringify(moodData));
+
+  renderCalendar();
+  renderCharts();
+  alert("Mood saved!");
+}
+
+function renderCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const totalDays = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    calendar.appendChild(document.createElement("div"));
+  }
+
+  for (let d = 1; d <= totalDays; d++) {
+    const date = new Date(year, month, d);
+    const dateKey = date.toISOString().split("T")[0];
+
+    const day = document.createElement("div");
+    day.className = "day";
+    day.textContent = d;
+
+    if (dateKey === selectedDate) day.classList.add("selected");
+    if (moodData[dateKey]) {
+      day.dataset.mood = moodData[dateKey].mood;
+      day.title = `${moodData[dateKey].mood} - ${moodData[dateKey].emotion}`;
+    }
+
+    day.onclick = () => {
+      selectedDate = dateKey;
+      document.getElementById("selectedDate").textContent = dateKey;
+      document.querySelectorAll(".day").forEach(d => d.classList.remove("selected"));
+      day.classList.add("selected");
+
+      // Autofill previous mood for edit
+      const data = moodData[dateKey];
+      if (data) {
+        selectedMood = data.mood;
+        document.querySelectorAll(".emoji").forEach(e => {
+          e.classList.toggle("selected", e.dataset.mood === data.mood);
+        });
+        document.getElementById("noteText").value = data.note;
+        document.getElementById("emotionText").value = data.emotion;
+      } else {
+        document.getElementById("noteText").value = "";
+        document.getElementById("emotionText").value = "";
+        document.querySelectorAll(".emoji").forEach(e => e.classList.remove("selected"));
+        selectedMood = null;
+      }
+    };
+
+    calendar.appendChild(day);
+  }
+}
+
+function getChartData(days) {
+  const now = new Date();
+  const counts = {};
+
+  for (let i = 0; i < days; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().split('T')[0];
+    if (moodData[key]) {
+      const mood = moodData[key].mood;
+      counts[mood] = (counts[mood] || 0) + 1;
+    }
+  }
+  return counts;
+}
+
+function renderCharts() {
+  const week = getChartData(7);
+  const month = getChartData(30);
+
+  if (window.weeklyChart) window.weeklyChart.destroy();
+  if (window.monthlyChart) window.monthlyChart.destroy();
+
+  const moodColors = {
+    Happy: "#a5d6a7",
+    Sad: "#ef9a9a",
+    Angry: "#ffab91",
+    Excited: "#fff59d",
+    Anxious: "#b0bec5"
+  };
+
+  window.weeklyChart = new Chart(document.getElementById("weeklyChart"), {
+    type: "bar",
+    data: {
+      labels: Object.keys(week),
+      datasets: [{
+        label: "Last 7 Days",
+        data: Object.values(week),
+        backgroundColor: Object.keys(week).map(m => moodColors[m])
+      }]
+    }
+  });
+
+  window.monthlyChart = new Chart(document.getElementById("monthlyChart"), {
+    type: "pie",
+    data: {
+      labels: Object.keys(month),
+      datasets: [{
+        data: Object.values(month),
+        backgroundColor: Object.keys(month).map(m => moodColors[m])
+      }]
+    }
+  });
+}
+
+renderCalendar();
+renderCharts(); -->
+
+  <!-- </script> -->
+</body>
+</html>

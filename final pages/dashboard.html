@@ -10,18 +10,10 @@
 <body>
     <header>
         <div class="logo">
-            <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
-                <p>ElevateMind</p>
+           <a href="../final pages/index.html"><img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+            <p>ElevateMind</p></a>
             </div>
              <nav class="nav">
-                <!-- home -->
-                 <a href="../final pages/index.html" class="nav-link">HOME</a>
-                 <a href="../final pages/index.html" class="nav-icon">
-                    <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
-                 <!-- dashboard -->
-                 <a href="../final pages/dashboardtest.html" class="nav-link">DASHBOARD</a>
-                 <a href="../final pages/dashboardtest.html" class="nav-icon">
-                    <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
                  <!-- todo -->
                  <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
                  <a href="../final pages/to-do.html" class="nav-icon">
@@ -38,10 +30,6 @@
                  <a href="../final pages/diary.html" class="nav-link">DIARY</a>
                  <a href="../final pages/diary.html" class="nav-icon">
                     <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
-                 <!-- therapy chat -->
-                 <a href="../final pages/chatbot.html" class="nav-link">AI_THERAPY</a>
-                 <a href="../final pages/chatbot.html" class="nav-icon">
-                    <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
                  <!-- login  -->
                  <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
                  <a href="../final pages/login.html" class="nav-icon">
@@ -49,46 +37,51 @@
              </nav>
     </header>
     <main>
-        <section class="left-section">
-            <div class="welcome-sec"><img src="../svgFile/profile.jpg" alt="Profile" class="profile-pic" style="height: 120px; width:120px; border-radius: 50px;">
-            <h1>Good Morning, Sarah!</h1>
-            <p>One step at a time, you're doing great.</p></div>
-            <div class="left-container">
-                <div class="left-div">
-                    <div class="tile-ai-chat">
-                        <h2>AI Chat</h2>
-                        <img src="../svgFile/webimgrobot.png" alt="AI Robot" class="robot-img" style="height: 150px;">
-                        <a class="chat-button" href="../final pages/chatbot.html" >Want ro talk?</a>
-                    </div>
+        <div class="tool-tile-box">
+            <div class="left-section">
+                <div class="welcome-sec">
+                    <img src="../svgFile/profile.jpg" alt="Profile"  class="profile-pic" style="height: 120px; width:120px; border-radius: 50px;">
+                    <h1>Hello, Sarah!</h1>
+                    <p>One step at a time, you're doing great.</p>
                 </div>
-                <div class="right-div">
+                <div class="left-container">
                     <div class="tile-mood-input">
-                        <h2>How are you feeling?</h2>
-                        <div class="emoji-options">
-                            <span>😞</span>
-                            <span>😐</span>
-                            <span>🙂</span>
-                            <span>😊</span>
-                            <span>😁</span>
-                        </div>
+                            <h2>How are you feeling?</h2>
+                            <input type="text" id="mood-input" placeholder="ex. Happy, Sad, Anxious,etc">
                     </div>
                     <div class="tile-sleep-input">
-                        <h2>Sleep</h2>
-                        <div>
-                            <input type="number" id="hours" name="hours" min="0" max="24"placeholder="HR">:
-                            <input type="number" id="minutes" name="minutes" min="0" max="59"placeholder="MIN"></div>
+                            <h2>Sleep</h2>
+                            <div>
+                                <input type="number" id="hours" name="hours" min="0" max="24"placeholder="HR">:
+                                <input type="number" id="minutes" name="minutes" min="0" max="59"placeholder="MIN"></div>
                     </div>
         
                     <div class="tile-screen-time">
-                        <h2>Screen Time</h2>
-                        <div>
-                            <input type="number" id="hours" name="hours" min="0" max="24"placeholder="HR">:
-                            <input type="number" id="minutes" name="minutes" min="0" max="59"placeholder="MIN"></div>
+                            <h2>Screen Time</h2>
+                            <div>
+                                <input type="number" id="hours" name="hours" min="0" max="24"placeholder="HR">:
+                                <input type="number" id="minutes" name="minutes" min="0" max="59"placeholder="MIN"></div>
                     </div>
-                    </div>
+                    
                 </div>
+        </div>
+        <div class="right-section">
+            <div class="tile todo-list">
+                <h2>To-Do List</h2>
+                <ul>
+                    <li><input type="checkbox"> Finish project report</li>
+                    <li><input type="checkbox" checked> Call with manager</li>
+                </ul>
+                <a href="../final pages/to-do.html"><img src="../svgFile/add-button.svg" style="height:30px;" alt="add"></a>
             </div>
-            <div class="calendarBox">
+            <div class="tile-diary">
+                <h2>Diary</h2>
+                <p>Went for a walk in the park today. It was really refreshing.</p>
+                <a href="../final pages/diary.html"><img src="../svgFile/add-button.svg" style="height:30px;" alt="add"></a>
+            </div>
+        </div>
+        </div>
+        <div class="calendarBox">
                 <div class="calendar-header">
                   <button id="prev-month" type="button"><img src="../svgFile/previousIcon.svg" alt="Previous" style="height: 20px;" ></button>
                   <div id="month-year"></div>
@@ -108,33 +101,8 @@
                     <!-- Dates will be populated here -->
                   </div>
                 </div>
-                <script src="calenderscript.js"></script>
+                <script src="../final pages/calenderscript.js"></script>
               </div>
-        </section>
-        <section class="right-section">
-            <div class="tile todo-list">
-                <h2>To-Do List</h2>
-                <ul>
-                    <li><input type="checkbox"> Finish project report</li>
-                    <li><input type="checkbox" checked> Call with manager</li>
-                </ul>
-            </div>
-            <div class="tile upcoming-events">
-                <h2>Upcoming Events</h2>
-                <ul>
-                    <li>Therapy Session</li>
-                    <li>Group Meeting</li>
-                </ul>
-            </div>
-            <div class="tile-diary">
-                <h2>Diary</h2>
-                <p>Went for a walk in the park today. It was really refreshing.</p>
-                <a href="../final pages/diary.html"><img src="../svgFile/add-button.svg" style="height:30px;" alt="add"></a>
-            </div>
-        </section>
-        <section class="chat_Buddy">
-           
-  </section>
     </main>
 <footer class="footer">
       <div class="footer-container">

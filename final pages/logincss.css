@@ -1,5 +1,4 @@
-<style>
-      * {
+* {
         padding: 0px;
         margin: 0px;
       }
@@ -177,7 +176,12 @@
     background-color:#c8e6c9 ;
 } */
   @media screen and (max-width: 768px) {
-    .side_img_contaioner{
+    body{
+    background: linear-gradient(to bottom right, #fff8f0a3, #c8e6c9ae),url('../svgFile/loginbg.png');
+     background-repeat:no-repeat;
+    background-position: center;
+    background-size: cover;
+    }.side_img_contaioner{
       display:none;
     }main{
       justify-content: center;
@@ -185,9 +189,7 @@
       /* width: 100%;
       padding:20px; */
   }
-    </style>
-    <style>
-      /* Footer Styles */
+  /* Footer Styles */
       footer {
         padding-bottom:20px;
         overflow-x: hidden;
@@ -278,46 +280,3 @@
           /* align-items: cent; */
         }
       }
-    </style>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

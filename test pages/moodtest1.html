@@ -1,0 +1,446 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+        padding:0px;
+        margin:0px;
+        font-family: 'Times New Roman', Times, serif;
+        font-size:large;
+        font-family:cursive;
+        background: linear-gradient(to bottom right, #fff8f0a3 ,#c8e6c9ae ),url('../svgFile/');
+        background-repeat:no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+    header{
+        padding-left:28px;
+        padding-right:20px;
+        padding-bottom:0px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }.logo{
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+    }.logo p{
+        color:#37474f;
+        font-weight:900;
+        font-family:cursive;
+        padding-left:10px;
+    }.logo img{
+        padding:2px;
+        border-radius:20px;     
+    }.nav a{
+        background-color: #c8e6c9;  
+        padding: 4px;
+        color:#37474f;
+        text-decoration:none;
+        font-size: small;
+        border-radius:10px;
+        border:1px ridge transparent;
+    }.nav a:hover{
+        background-color:#a5d6a7;
+        color:#ffffff;
+    }.nav-icon{
+        display:none;
+    }
+section {
+  background: #FFFFFF; /* card background */
+  border-radius: 1rem;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}/* Emoji Selector */
+.emoji {
+  font-size: 2rem;
+  margin: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  padding: 0.5rem;
+  border-radius: 50%;
+}.emoji:hover {
+  transform: scale(1.2);
+  background-color: #FFF3B0; /* soft yellow */
+}.emoji.selected {
+  background-color: #A8D5BA; /* mint green */
+  box-shadow: 0 0 8px rgba(168, 213, 186, 0.6);
+}/* Input Fields */
+input, textarea, select {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.6rem;
+  margin-bottom: 1.2rem;
+  border-radius: 0.7rem;
+  border: 1px solid #ccc;
+  background-color: #fff;
+}/* Button */
+button {
+  background-color: #FFB6A3; /* coral */
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}button:hover {
+  background-color: #FFA08F;
+}/* Calendar Grid */
+#calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}#calendar-grid div {
+  padding: 1rem;
+  text-align: center;
+  border-radius: 0.8rem;
+  background-color: #f0f0f0;
+  font-weight: bold;
+}/* Mood Colors on Calendar */
+.mood-Happy {
+  background-color: #FFE082;
+}.mood-Sad {
+  background-color: #B3E5FC;
+}.mood-Angry {
+  background-color: #EF9A9A;
+}.mood-Anxious {
+  background-color: #CE93D8;
+}.mood-Calm {
+  background-color: #C8E6C9;
+}/* Suggestion Box */
+#suggestion {
+  font-style: italic;
+  color: #555;
+  background-color: #f9f9f9;
+  padding: 1rem;
+  border-left: 5px solid #A8D5BA;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+}/* Diary Tile */
+.diary-tile {
+  text-align: center;
+  background-color: #FFF3B0;
+  padding: 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.diary-tile:hover {
+  background-color: #FFE082;
+}
+@media(min-width: 702px) and (max-width:1199px )
+    {header{
+        padding-left: 10px;
+        padding-right: 10px;
+    }.nav-icon{
+        display:none;
+    }.nav a{
+        background-color: #c8e6c9;  
+        padding: 4px;
+        color:#37474f;
+        text-decoration:none;
+        font-size:x-small;
+        border-radius:10px;
+        border:0px ridge transparent;
+    }
+  }
+/* Responsive */
+@media(max-width: 701px)
+    {header{
+        background-color:#FFF0D6;
+    }.logo{
+        flex-direction:column;
+        justify-content:center;
+        align-items: center;
+        width:18%;
+        font-size:xx-small;
+        line-height:0px;
+    }header{
+        padding-left: 10px;
+        padding-right: 10px;
+        border-bottom:2px inset  #ebc98d5a;
+    }.nav-link{
+        display:none;
+    }.nav-icon{
+        display:inline-block;
+    }.nav-icon img{
+        width:17px;
+    }
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }#calendar-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+            <p>ElevateMind</p>
+        </div>
+         <nav class="nav">
+            <!-- home -->
+             <a href="../final pages/index.html" class="nav-link">HOME</a>
+             <a href="../final pages/index.html" class="nav-icon">
+                <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
+             <!-- dashboard -->
+             <a href="../final pages/dashboardtest.html" class="nav-link">DASHBOARD</a>
+             <a href="../final pages/dashboardtest.html" class="nav-icon">
+                <img src="../svgFile/dashboardicon.svg" alt="DASHBOARD" title="DASHBOARD"></a>
+             <!-- todo -->
+             <a href="../final pages/to-do.html" class="nav-link">TO-DO</a>
+             <a href="../final pages/to-do.html" class="nav-icon">
+                <img src="../svgFile/todoicon.svg" alt="TODO-ICON" title=" TO-DO "></a>
+             <!-- mood tracker -->
+             <a href="../final pages/moodtrack.html" class="nav-link">MOOD_TRACK</a>
+             <a href="../final pages/moodtrack.html" class="nav-icon">
+                <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MOOD-TRACK"></a>
+             <!-- resources -->
+             <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
+             <a href="../final pages/resources.html" class="nav-icon">
+                <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+             <!-- personal space icon -->
+             <a href="../final pages/diary.html" class="nav-link">DIARY</a>
+             <a href="../final pages/diary.html" class="nav-icon">
+                <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
+             <!-- therapy chat -->
+             <a href="../final pages/chatbot.html" class="nav-link">AI_THERAPY</a>
+             <a href="../final pages/chatbot.html" class="nav-icon">
+                <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
+             <!-- login  -->
+             <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
+             <a href="../final pages/login.html" class="nav-icon">
+                <img src="../svgFile/loginicon.svg" alt="LOGIN-ICON" title="LOGIN-PAGE"></a>
+         </nav>
+</header>
+<main>
+  <!-- Mood Input Section -->
+  <section id="mood-input" class="section">
+    <h2>How are you feeling today?</h2>
+    <div class="emoji-container">
+      <span class="emoji" data-mood="Happy">😊</span>
+      <span class="emoji" data-mood="Sad">😢</span>
+      <span class="emoji" data-mood="Angry">😠</span>
+      <span class="emoji" data-mood="Anxious">😟</span>
+      <span class="emoji" data-mood="Calm">😌</span>
+    </div>
+    <textarea id="short-note" placeholder="Add a short note..."></textarea>
+    <div class="mood-details">
+      <div>
+        <label>People Around:</label>
+        <input type="text" id="people" placeholder="family / friends/ by self">
+      </div>
+      <div>
+        <label>Place:</label>
+        <input type="text" id="place" placeholder="office or home or outsite ....">
+      </div>
+      <div>
+        <label>Activity Doing:</label>
+        <input type="text" id="activity" placeholder="working / studying / .....">
+      </div>
+    </div>
+    <button onclick="saveMood()">Save Mood</button>
+    <div id="suggestion"></div>
+  </section>
+  <!-- Weekly Mood Graph -->
+  <section id="mood-graph" class="section">
+    <h2>Weekly Mood Graph</h2>
+    <canvas id="moodChart"></canvas>
+  </section>
+  <!-- Mood Calendar -->
+  <section id="calendar" class="section">
+    <h2>Mood Calendar</h2>
+    <div id="calendar-grid"></div>
+  </section>
+  <!-- Diary Tile -->
+  <section class="section">
+    <h2>Your Diary</h2>
+    <div class="diary-tile" onclick="goToDiary()">
+      <img src="diary.png" alt="Diary">
+      <p>Go to Diary</p>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>About</h3>
+          <p>
+            MentalHealthConnect is your calming space for wellness, journaling,
+            and support.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <p>Email: support@mentalhealthconnect.com</p>
+          <div class="social-contact">
+          <p><img src="../svgFile/x.svg" alt="logo"/><a>&nbsp;twitter</a></p>
+          <p>
+            <img src="../svgFile/instagram.svg" alt="logo"/><a
+              href="https://www.instagram.com/"
+              >&nbsp;@mentalhealth instagram</a>
+          </p>
+          <p><img src="../svgFile/facebook.svg" alt="logo"/><a>&nbsp;facebook</a></p>
+          <p><img src="../svgFile/youtube.svg" alt="logo"/><a>&nbsp;youtube</a></p>
+          </div>
+          <p>Need help? <a href="#">&nbsp;&nbsp;Contact Us</a></p>
+        </div>
+      </div>
+
+      <div class="footer-motivation">
+        <span id="quote">“Healing isn’t linear, and that’s okay.”</span>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Feedback</a>
+        <span
+          >© 2025 MentalHealthConnect | Your wellness companion | All rights
+          reserved.</span
+        >
+      </div>
+    </footer>
+  <script src="moodtest.js"></script>
+<!-- //   let selectedMood = "";
+// let moodLog = JSON.parse(localStorage.getItem('moodLog')) || {};
+// const emojis = document.querySelectorAll('.emoji');
+// const calendarGrid = document.getElementById('calendar-grid');
+// const suggestionBox = document.getElementById('suggestion');
+
+// emojis.forEach(emoji => {
+//   emoji.addEventListener('click', () => {
+//     emojis.forEach(e => e.classList.remove('selected'));
+//     emoji.classList.add('selected');
+//     selectedMood = emoji.dataset.mood;
+//   });
+// });
+// function saveMood() {
+//   if (!selectedMood) return alert("Please select a mood.");
+//   const note = document.getElementById('short-note').value;
+//   const people = document.getElementById('people').value;
+//   const place = document.getElementById('place').value;
+//   const activity = document.getElementById('activity').value;
+//   const today = new Date().toISOString().split('T')[0];
+//   moodLog[today] = { mood: selectedMood, note, people, place, activity };
+//   localStorage.setItem('moodLog', JSON.stringify(moodLog));
+//   updateCalendar();
+//   updateGraph();
+//   showSuggestion();
+// }
+// function updateCalendar() {
+//   calendarGrid.innerHTML = "";
+//   const today = new Date();
+//   for (let i = 1; i <= 30; i++) {
+//     const date = new Date(today.getFullYear(), today.getMonth(), i);
+//     const dateStr = date.toISOString().split('T')[0];
+//     const entry = document.createElement('div');
+//     entry.innerText = i;
+//     if (moodLog[dateStr]) {
+//       switch (moodLog[dateStr].mood) {
+//         case 'Happy': entry.style.background = '#ffe082'; break;
+//         case 'Sad': entry.style.background = '#b3e5fc'; break;
+//         case 'Angry': entry.style.background = '#ef9a9a'; break;
+//         case 'Anxious': entry.style.background = '#ce93d8'; break;
+//         case 'Calm': entry.style.background = '#c8e6c9'; break;
+//       }
+//     }
+//     calendarGrid.appendChild(entry);
+//   }
+// }
+// function updateGraph() {
+//   const ctx = document.getElementById('moodChart').getContext('2d');
+//   const labels = [];
+//   const data = [];
+
+//   const weekDates = Array.from({ length: 7 }, (_, i) => {
+//     const date = new Date();
+//     date.setDate(date.getDate() - (6 - i));
+//     return date.toISOString().split('T')[0];
+//   });
+//   weekDates.forEach(date => {
+//     labels.push(date.slice(5));
+//     data.push(moodLog[date]?.mood || null);
+//   });
+//   const moodMap = {
+//     'Happy': 5,
+//     'Calm': 4,
+//     'Anxious': 3,
+//     'Sad': 2,
+//     'Angry': 1,
+//   };
+//   const moodData = data.map(m => m ? moodMap[m] : null);
+//   new Chart(ctx, {
+//     type: 'line',
+//     data: {
+//       labels,
+//       datasets: [{
+//         label: 'Mood Level',
+//         data: moodData,
+//         borderColor: '#00796b',
+//         backgroundColor: 'rgba(0, 121, 107, 0.2)',
+//         fill: true,
+//         tension: 0.3
+//       }]
+//     },
+//     options: {
+//       responsive: true,
+//       scales: {
+//         y: {
+//           ticks: {
+//             callback: function(value) {
+//               return Object.keys(moodMap).find(key => moodMap[key] === value);
+//             }
+//           },
+//           beginAtZero: true,
+//           max: 5
+//         }
+//       }
+//     }
+//   });
+// }
+// function showSuggestion() {
+//   const moodActivities = {
+//     Happy: "Keep smiling! Try spreading your joy to others!",
+//     Sad: "It's okay to feel sad. Consider journaling or talking to a friend.",
+//     Angry: "Try a deep breathing or grounding activity.",
+//     Anxious: "Take a short walk, or listen to calming music.",
+//     Calm: "Enjoy this peace! Maybe meditate or read a book."
+//   };
+//   suggestionBox.innerHTML = <p>${moodActivities[selectedMood]}</p>;
+// }
+
+// function goToDiary() {
+//   window.location.href = 'diary.html';
+// }// Initial load
+// updateCalendar();
+//  -->
+</body>
+</html>

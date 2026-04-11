@@ -105,7 +105,33 @@
       margin-top: 1rem;
       border-radius: 8px;
       cursor: pointer;
-    }@media(max-width: 699px)
+    } footer{
+        font-size:small;
+        padding:10px;
+        padding-bottom:30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color:#366b88;
+    }.footer-container{
+        display:flex;
+        justify-content:space-around;
+        align-items:flex-start;
+    }
+    .footer-container div:first-child{
+         flex-wrap: wrap;
+    }
+    .footer-container ul{
+        list-style:none;
+        padding:0px;
+        margin:0px;
+    }footer a{
+        color:#ffffff
+    }
+    footer a:hover{
+        color:#8faec1;
+    }
+    @media(max-width: 699px)
 {.logo{
         flex-direction:column;
         justify-content:center;
@@ -148,20 +174,42 @@
       align-items: center;
       
     }
+    .footer-column ul{
+        list-style:none;
+    }
+    .social-contact{
+        display: flex;
+        justify-content: space-around;
+    }.social-contact a{
+        display: none;
+
+    }.footer-container div:first-child{
+        background-color: #a5d6a7;
+        display: none;
+    }.footer-container{
+        display: flex;
+        justify-content:space-around;
+        align-items: flex-start;
+        
+    }.footer-container div:last-child{
+        flex-wrap: wrap;
+    }
+    footer{
+        flex-direction: column;
+        padding:10px;
+        justify-content:flex-start;
+        /* align-items:flex-start; */
+    }
   }
   </style>
 </head>
 <body>
 <header>
   <div class="logo">
-      <img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
-          <p>ElevateMind</p>
+      <a href="../final pages/index.html"><img src="../svgFile/logo2.png" alt="logo" height="30px" width="30px">
+            <p>ElevateMind</p></a>
       </div>
        <nav class="nav">
-          <!-- home -->
-           <a href="../final pages/index.html" class="nav-link">HOME</a>
-           <a href="../final pages/index.html" class="nav-icon">
-              <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
            <!-- dashboard -->
            <a href="../final pages/dashboard.html" class="nav-link">DASHBOARD</a>
            <a href="../final pages/dashboard.html" class="nav-icon">
@@ -174,18 +222,11 @@
            <a href="../final pages/moodtrack.html" class="nav-link">MOODT</a>
            <a href="../final pages/moodtrack.html" class="nav-icon">
               <img src="../svgFile/moodIcon.png" alt="MOOD track ICON" title="MO0D-TRACK"></a>
-           <!-- resources -->
-           <a href="../final pages/resources.html" class="nav-link">RESOURCES</a>
-           <a href="../final pages/resources.html" class="nav-icon">
-              <img src="../svgFile/resourceicon.png" alt="RESOURCE-ICON" title="RESOURCE-PAGE"></a>
+           
            <!-- personal space icon -->
            <a href="../final pages/diary.html" class="nav-link">Diary</a>
            <a href="../final pages/diary.html" class="nav-icon">
               <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="RESOURCE-PAGE"></a>
-           <!-- therapy chat -->
-           <a href="../final pages/chatbuddy" class="nav-link">CHATBUDDY</a>
-           <a href="../final pages/chatbuddy" class="nav-icon">
-              <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
            <!-- login  -->
            <a href="../final pages" class="nav-link">LOG-IN</a>
            <a href="../final pages" class="nav-icon">

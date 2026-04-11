@@ -2,6 +2,18 @@
 
 This is the backend API for the ElevateMind application, a mental health and wellness platform. This documentation will help you understand how to use the API endpoints.
 
+## API Base URL
+
+The API is deployed and accessible at:
+```
+https://elevatemind-5j44.onrender.com
+```
+
+All endpoints should be prefixed with this base URL. For example:
+```
+https://elevatemind-5j44.onrender.com/api/auth/register
+```
+
 ## Setup Instructions
 
 1. Install dependencies:
@@ -27,7 +39,7 @@ npm start
 
 #### Register a New User
 ```http
-POST /api/auth/register
+POST https://elevatemind-5j44.onrender.com/api/auth/register
 Content-Type: application/json
 
 {
@@ -53,7 +65,7 @@ Response (201 Created):
 
 #### Login
 ```http
-POST /api/auth/login
+POST https://elevatemind-5j44.onrender.com/api/auth/login
 Content-Type: application/json
 
 {
@@ -79,7 +91,7 @@ Response (200 OK):
 
 #### Get User Profile
 ```http
-GET /api/auth/profile
+GET https://elevatemind-5j44.onrender.com/api/auth/profile
 Authorization: Bearer <jwt_token>
 ```
 
@@ -98,7 +110,7 @@ Response (200 OK):
 
 #### Update User Data
 ```http
-PATCH /api/auth/userdata
+PATCH https://elevatemind-5j44.onrender.com/api/auth/userdata
 Authorization: Bearer <jwt_token>
 Content-Type: application/json
 
@@ -171,10 +183,19 @@ The token is obtained during login or registration and is valid for 7 days.
 2. JWT tokens expire after 7 days
 3. All sensitive routes require authentication
 4. Input validation is performed on all endpoints
+5. The API is served over HTTPS for secure communication
 
 ## Rate Limiting
 
 The API implements rate limiting to prevent abuse. Please contact the administrator if you need higher limits.
+
+## Deployment
+
+The API is deployed on Render.com and automatically redeploys when changes are pushed to the main branch. The deployment includes:
+- Automatic HTTPS/SSL
+- Global CDN
+- Automatic scaling
+- Continuous deployment
 
 ## Support
 

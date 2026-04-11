@@ -33,8 +33,10 @@
       justify-content:space-between;
       align-items: center;
     }.logo p{
-      color:#37474f;
-      font-weight:900;
+      color:#3D3D3D;
+      font-weight: bolder;
+      /* color:#37474f; */
+      font-weight:1000;
       font-family:cursive;
       padding-left:10px;
     }.logo img{
@@ -55,29 +57,6 @@
       background-color:#F2B5A3;
     }.nav-icon{
       display:none;}
-  
-  
-  
-  /* 
-      color:#f5f0f0;
-      text-align:center;
-      padding:1px;
-      /* margin-left:10px; */
-      /* margin-right:7px;
-      height:30px;
-      width:70px;
-      border-radius:30px;; */ 
-  /* #diary-navigation button{
-      color:#f5f0f0;
-      text-align:center;
-      padding:1px;
-      margin-left:10px;
-      margin-right:7px;
-      height:30px;
-      width:70px;
-      border-radius:30px;;
-  } */
-  
   
   /* top area  */
   .diary-toparea{
@@ -241,7 +220,33 @@
   .entry button:hover {
     background-color: #c34646;
   }
-  @media(max-width: 700px){
+  footer{
+        font-size:small;
+        padding:10px;
+        padding-bottom:30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color:#D9A5B3;
+    }.footer-container{
+        display:flex;
+        justify-content:space-around;
+        align-items:flex-start;
+    }
+    .footer-container div:first-child{
+         flex-wrap: wrap;
+    }
+    .footer-container ul{
+        list-style:none;
+        padding:0px;
+        margin:0px;
+    }footer a{
+        color:#555;
+    }
+    footer a:hover{
+        color:#f7dfe6;
+    }
+  @media(max-width: 768px){
     header{
       padding:10px;
       background-color:#D9A5B3;
@@ -283,6 +288,36 @@
   .diary-toparea{
     align-items: center;
   }
+  footer a{
+        color:#555;
+    }
+    .footer-column ul{
+        list-style:none;
+    }
+    .social-contact{
+        display: flex;
+        justify-content: space-around;
+    }.social-contact a{
+        display: none;
+
+    }.footer-container div:first-child{
+        display: none;
+    }.footer-container{
+        display: flex;
+        justify-content:space-around;
+        align-items: flex-start;
+        padding: 10px;
+    }.footer-container div:last-child{
+        flex-wrap: wrap;
+    }
+    footer{
+        flex-direction: column;
+        padding:10px;
+        justify-content:space-between;
+        gap: 10px;
+        /* a
+        lign-items:flex-start; */
+    }
   }
   </style>
 </head>
@@ -293,10 +328,6 @@
             <p>ElevateMind</p>
         </div>
          <nav class="nav">
-            <!-- home -->
-             <a href="../final pages/index.html" class="nav-link">HOME</a>
-             <a href="../final pages/index.html" class="nav-icon">
-                <img src="../svgFile/homeIcon.svg" alt="" title=" HOME"></a>
              <!-- dashboard -->
              <a href="../final pages/dashboardtest.html" class="nav-link">DASHBOARD</a>
              <a href="../final pages/dashboardtest.html" class="nav-icon">
@@ -317,10 +348,6 @@
              <a href="../final pages/diary.html" class="nav-link">DIARY</a>
              <a href="../final pages/diary.html" class="nav-icon">
                 <img src="../svgFile/diaryicon.svg" alt="PERSONAL-ICON" title="PERSONAL-SPACE"></a>
-             <!-- therapy chat -->
-             <a href="../final pages/chatbot.html" class="nav-link">AI_THERAPY</a>
-             <a href="../final pages/chatbot.html" class="nav-icon">
-                <img src="../svgFile/therapy-chaticon.png" alt="THERAPY-ICON" title="THERAPY-PAGE"></a>
              <!-- login  -->
              <a href="../final pages/login.html" class="nav-link">LOG-IN</a>
              <a href="../final pages/login.html" class="nav-icon">
